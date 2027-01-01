@@ -63,7 +63,7 @@
 
     /* =========================================================
        A2 橫式看板畫布（1754 × 1240 px，×4 匯出即為 300 dpi 7016 × 4961 px）
-       四邊內距嚴格超過 20 mm 安全邊距（58 px），絕不裁切
+       四邊內距固定 64 px（與看板 02 一致，大於 20 mm 印刷安全邊距）
        ========================================================= */
     #poster-board {
       position: relative;
@@ -71,17 +71,17 @@
       height: 1240px;
       background-color: #FAF8F3;
       color: #1E292B;
-      padding: 62px 64px 60px;
+      padding: 64px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
     }
 
-    /* 20 mm 安全邊距輔助線（僅供完稿檢查，匯出時自動隱藏） */
+    /* 20 mm 安全邊距輔助線（約 59 px，與看板 02 一致，匯出時自動隱藏） */
     #safe-guide {
       position: absolute;
-      inset: 58px;
+      inset: 59px;
       border: 2px dashed rgba(158, 56, 42, 0.48);
       pointer-events: none;
       z-index: 40;
@@ -265,17 +265,17 @@
   <div id="stage-viewport">
     <div id="stage-frame">
       <div id="stage-scaler">
-        <article id="poster-board" aria-label="巷弄裡的綠色職人：拾起未來 看板 03">
+        <article id="poster-board" aria-label="巷弄裡的綠色職人．拾起未來 看板 03">
 
           <!-- 20 mm 安全邊距輔助線（匯出時自動隱藏） -->
           <div id="safe-guide" data-html2canvas-ignore="true"></div>
 
           <!-- =================================================
-               頁首區（與看板 01、02 完全一致：僅保留作品主標題）
+               頁首區（與看板 01、02 完全一致：僅保留作品主標題與 2px 底線）
                ================================================= -->
-          <header style="border-bottom:2.5px solid #1D6B4E; padding-bottom:14px; flex-shrink:0;">
+          <header style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1D6B4E; padding-bottom:14px; flex-shrink:0;">
             <h1 style="margin:0; font-size:42px; font-weight:900; color:#16523C; letter-spacing:-0.01em; line-height:1.12;">
-              巷弄裡的綠色職人：拾起未來
+              巷弄裡的綠色職人．拾起未來
             </h1>
           </header>
 
@@ -342,13 +342,13 @@
                 <h3 style="margin:0; font-size:17px; font-weight:900; color:#8E4F0A; line-height:1.3; border-bottom:1px solid #DFD4BE; padding-bottom:8px;">
                   為什麼要製作循環教材盒？
                 </h3>
-                <div style="display:flex; flex-direction:column; gap:11px; font-size:13.8px; color:#2E2418; line-height:1.55; flex:1; justify-content:center;">
-                  <div>
-                    <strong style="color:#7A4A12;">• 把抽象問題變成真實手感：</strong>光看螢幕容易覺得分類很簡單；讓孩子實際摸出淋膜與純紙的差異、測試背景干擾，更能體會街頭分類的專業與細心。
-                  </div>
-                  <div>
-                    <strong style="color:#7A4A12;">• 把課堂學習延續到家庭日常：</strong>透過家中分類貼紙把整理習慣帶回客廳，並附上無網路紙本備案，讓不同資源條件的班級都能順利開課。
-                  </div>
+                <div style="display:flex; flex-direction:column; gap:12px; font-size:14px; color:#2E2418; line-height:1.65; flex:1; justify-content:center;">
+                  <p style="margin:0;">
+                    光在螢幕上看，很容易以為分類很簡單。讓孩子親手摸摸看一般紙盒和有塑膠膜的紙便當盒，再實際測試背景怎麼影響辨識，會更能體會在街上做分類需要經驗和細心。
+                  </p>
+                  <p style="margin:0;">
+                    盒內也附上貼紙讓孩子帶回家，貼在回收籃旁提醒全家人順手整理；另外也備好不用網路的紙本教案，就算教室沒網路，老師一樣能順利開課。
+                  </p>
                 </div>
               </div>
             </section>
@@ -525,13 +525,13 @@
                 <h3 style="margin:0; font-size:17px; font-weight:900; color:#16523C; line-height:1.3; border-bottom:1px solid #CBE2D4; padding-bottom:8px;">
                   為什麼要製作這張小卡？
                 </h3>
-                <div style="display:flex; flex-direction:column; gap:11px; font-size:13.8px; color:#1E292B; line-height:1.55; flex:1; justify-content:center;">
-                  <div>
-                    <strong style="color:#16523C;">• 串聯前兩張看板的最後一步：</strong>超過八成高齡夥伴不知道政府加碼收購；學生在第四關親手整理小卡，不只是課堂總結，更能把最新資訊轉成免上網的實用紙本。
-                  </div>
-                  <div>
-                    <strong style="color:#16523C;">• 自然、安全的跨世代互動：</strong>回家由家長陪同，將整理好的回收物連同小卡交給巷口熟識的回收夥伴，或由老師、里辦公室代為轉贈，讓尊重化為日常行動。
-                  </div>
+                <div style="display:flex; flex-direction:column; gap:12px; font-size:14px; color:#1E292B; line-height:1.65; flex:1; justify-content:center;">
+                  <p style="margin:0;">
+                    超過八成的高齡回收夥伴，其實不知道政府有加碼收購。孩子在第四關親手整理小卡，不只是幫課堂做個收尾，也能把最新價格和免費電話印成不用上網就看得到的紙本。
+                  </p>
+                  <p style="margin:0;">
+                    下課後可以由家長陪著，把整理好的回收物連同小卡交給巷口熟識的回收夥伴；不方便親自送出的話，也可以請老師或里辦公室幫忙轉交，用自在又安全的方式表達一份感謝。
+                  </p>
                 </div>
               </div>
             </section>
@@ -720,7 +720,7 @@
         fill: '#E7CFAF', stroke: '#7A5630', 'stroke-width': 0.9
       });
 
-      // 35 cm 前長外側面貼平印字：「巷弄裡的綠色職人：拾起未來」
+      // 35 cm 前長外側面貼平印字：「巷弄裡的綠色職人．拾起未來」（字體、字距與看板 02 主標題一致）
       const frO = proj(25, 17.5, 5.1);
       const frY = proj(25, 18.5, 5.1);
       const frZ = proj(25, 17.5, 4.1);
@@ -734,9 +734,10 @@
       });
       const frontTitle = el('text', {
         x: 0, y: 4, 'text-anchor': 'middle',
-        'font-size': 10.6, 'font-weight': 900, fill: '#16523C', 'letter-spacing': '0.02em'
+        'font-family': '"Inter", "Noto Sans TC", sans-serif',
+        'font-size': 10.6, 'font-weight': 900, fill: '#16523C', 'letter-spacing': '-0.01em'
       }, frontGroup);
-      frontTitle.textContent = '巷弄裡的綠色職人：拾起未來';
+      frontTitle.textContent = '巷弄裡的綠色職人．拾起未來';
 
       // ---------------------------------------------------------
       // 三向尺寸標示線：深 25 cm、寬 35 cm、高 12 cm

@@ -311,42 +311,9 @@
           </header>
 
           <!-- =================================================
-               80 分鐘兩節課橫向時間軸（約 44 px，收斂年級與時間資訊）
+               主視覺 2×2 四關展示區（放大至 768 px；截圖槽位 456 × 302 px）
                ================================================= -->
-          <section aria-label="80 分鐘兩節課時間分配" style="height:44px; margin-top:12px; background:#FFFFFF; border:1px solid #E8E1D2; border-radius:10px; padding:0 18px; display:grid; grid-template-columns:auto 1px 1fr 1px 1fr; align-items:center; gap:18px; flex-shrink:0;">
-            <span style="font-size:14px; font-weight:900; color:#1E292B; white-space:nowrap;">
-              國小五、六年級｜2 節課 80 分鐘
-            </span>
-
-            <div style="height:22px; background:#DED6C4;"></div>
-
-            <!-- 第 1 節（40 分鐘） -->
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <span style="font-size:13.5px; font-weight:900; color:#16523C; white-space:nowrap;">第 1 節（40 分）</span>
-              <div style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:#1E292B; white-space:nowrap;">
-                <span>關卡 1 認識夥伴 <span class="num-font" style="color:#4A5A5E; font-weight:600;">（12 分）</span></span>
-                <span style="color:#1D6B4E; font-weight:900;">→</span>
-                <span>關卡 2 分類挑戰 <span class="num-font" style="color:#4A5A5E; font-weight:600;">（28 分）</span></span>
-              </div>
-            </div>
-
-            <div style="height:22px; background:#DED6C4;"></div>
-
-            <!-- 第 2 節（40 分鐘） -->
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <span style="font-size:13.5px; font-weight:900; color:#8E4F0A; white-space:nowrap;">第 2 節（40 分）</span>
-              <div style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:#1E292B; white-space:nowrap;">
-                <span>關卡 3 考考 AI <span class="num-font" style="color:#4A5A5E; font-weight:600;">（22 分）</span></span>
-                <span style="color:#1D6B4E; font-weight:900;">→</span>
-                <span>關卡 4 做張小卡 <span class="num-font" style="color:#4A5A5E; font-weight:600;">（18 分）</span></span>
-              </div>
-            </div>
-          </section>
-
-          <!-- =================================================
-               主視覺 2×2 四關展示區（放大至 736 px；截圖槽位 456 × 286 px，約 16:10）
-               ================================================= -->
-          <div style="height:736px; margin-top:14px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:16px; flex-shrink:0;">
+          <div style="height:768px; margin-top:16px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:16px; flex-shrink:0;">
 
             <!-- ========== 關卡 1｜認識夥伴 ========== -->
             <section class="stage-card">
@@ -530,52 +497,80 @@
                 <div class="shot-slot">
                   <img id="shot-img-3" class="shot-img" alt="關卡 3 實機截圖" />
                   <div id="shot-fallback-3" class="shot-fallback">
-                    <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:4px; font-size:8.5px; font-weight:800; text-align:center;">
-                      <div style="background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; padding:4px 2px; color:#4A5A5E;">寶特瓶 ✓</div>
-                      <div style="background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; padding:4px 2px; color:#4A5A5E;">鋁罐 ✓</div>
-                      <div style="background:#EEF6F1; border:1.5px solid #1D6B4E; border-radius:5px; padding:4px 2px; color:#16523C;">便當盒</div>
-                      <div style="background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; padding:4px 2px; color:#4A5A5E;">反光瓶</div>
-                      <div style="background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; padding:4px 2px; color:#4A5A5E;">油紙箱</div>
-                      <div style="background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; padding:4px 2px; color:#4A5A5E;">濕報紙</div>
+                    <!-- 上排 6 題分頁（統一高度與垂直置中） -->
+                    <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:4px; flex-shrink:0;">
+                      <div style="height:24px; background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:8.5px; font-weight:800; color:#4A5A5E; line-height:1; white-space:nowrap;">寶特瓶 ✓</div>
+                      <div style="height:24px; background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:8.5px; font-weight:800; color:#4A5A5E; line-height:1; white-space:nowrap;">鋁罐 ✓</div>
+                      <div style="height:24px; background:#EEF6F1; border:1.5px solid #1D6B4E; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:8.5px; font-weight:900; color:#16523C; line-height:1; white-space:nowrap;">便當盒</div>
+                      <div style="height:24px; background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:8.5px; font-weight:800; color:#4A5A5E; line-height:1; white-space:nowrap;">反光瓶</div>
+                      <div style="height:24px; background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:8.5px; font-weight:800; color:#4A5A5E; line-height:1; white-space:nowrap;">油紙箱</div>
+                      <div style="height:24px; background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:8.5px; font-weight:800; color:#4A5A5E; line-height:1; white-space:nowrap;">濕報紙</div>
                     </div>
 
-                    <div style="display:grid; grid-template-columns:162px 1fr; gap:10px; flex:1;">
-                      <div style="background:#F3EFE4; border-radius:8px; padding:10px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
-                        <svg viewBox="0 0 96 68" width="126" height="90">
-                          <path d="M10 26l22-12h52L64 52H10V26z" fill="#FFFFFF" stroke="#4A5A5E" stroke-width="2.8"/>
-                          <path d="M24 30h34l-7 15H19l5-15z" fill="#EEF6F1" stroke="#1D6B4E" stroke-width="2" stroke-dasharray="4 2"/>
-                          <line x1="6" y1="33" x2="90" y2="33" stroke="#1D6B4E" stroke-width="2.5" opacity="0.7"/>
-                          <text x="48" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9E382A">內層有薄塑膠膜</text>
-                        </svg>
-                        <div style="width:100%; background:#1D6B4E; color:#FFFFFF; font-size:9.5px; font-weight:800; text-align:center; padding:6px; border-radius:5px;">
+                    <!-- 下排雙欄（上下緣嚴格齊平，消除多餘留白） -->
+                    <div style="display:grid; grid-template-columns:162px 1fr; gap:10px; flex:1; min-height:0; align-items:stretch;">
+                      <!-- 左：模擬鏡頭掃描窗 -->
+                      <div style="background:#F3EFE4; border:1px solid #E5DEC9; border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:8px; min-height:0;">
+                        <div style="flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+                          <svg viewBox="0 0 120 82" width="128" height="87" aria-hidden="true">
+                            <!-- 掃描觀景窗四角框 -->
+                            <path d="M12 20V10h10M108 20V10H98M12 62v10h10M108 62v10H98" fill="none" stroke="#9AA5A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- 紙便當盒後蓋與外盒（對稱中心 x=60） -->
+                            <path d="M28 18h64l6 12H22l6-12z" fill="#FFFFFF" stroke="#4A5A5E" stroke-width="2.2" stroke-linejoin="round"/>
+                            <path d="M20 30h80l-10 32H30L20 30z" fill="#FFFFFF" stroke="#4A5A5E" stroke-width="2.4" stroke-linejoin="round"/>
+                            <path d="M30 62h60l-4 8H34l-4-8z" fill="#E5DEC9" stroke="#4A5A5E" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- 內層防水塑膠淋膜（虛線標示） -->
+                            <path d="M29 36h62l-7 21H36l-7-21z" fill="#EEF6F1" stroke="#1D6B4E" stroke-width="1.8" stroke-dasharray="4 2.5" stroke-linejoin="round"/>
+                            <!-- 薄膜微反光線條 -->
+                            <line x1="44" y1="39" x2="40" y2="53" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+                            <line x1="52" y1="39" x2="48" y2="53" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+                            <!-- 鏡頭水平掃描線 -->
+                            <line x1="16" y1="46" x2="104" y2="46" stroke="#1D6B4E" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+                          </svg>
+                          <div style="font-size:8.5px; font-weight:800; color:#9E382A; background:#FDF0EE; border:1px solid #EBCBC6; border-radius:999px; padding:2px 8px; line-height:1.3; white-space:nowrap;">
+                            內層有薄塑膠膜
+                          </div>
+                        </div>
+                        <div style="height:30px; flex-shrink:0; width:100%; background:#1D6B4E; color:#FFFFFF; font-size:9.5px; font-weight:800; border-radius:6px; display:flex; align-items:center; justify-content:center; white-space:nowrap;">
                           讓 AI 鏡頭掃描
                         </div>
                       </div>
 
-                      <div style="display:flex; flex-direction:column; justify-content:space-between; gap:7px;">
-                        <div style="background:#FFFFFF; border:1px solid #E5DEC9; border-radius:7px; padding:8px 10px; display:flex; flex-direction:column; gap:6px;">
-                          <div style="font-size:9.5px; font-weight:900; color:#1E292B; line-height:1.4;">
+                      <!-- 右：辨識機率卡片、雙按鈕與提示列 -->
+                      <div style="display:flex; flex-direction:column; gap:8px; min-height:0;">
+                        <div style="flex:1; min-height:0; background:#FFFFFF; border:1px solid #E5DEC9; border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; justify-content:center; gap:12px;">
+                          <div style="font-size:9.5px; font-weight:900; color:#1E292B; line-height:1.48;">
                             模擬鏡頭說：「這是一般紙盒，可直接混進一般紙類。」
                           </div>
-                          <!-- 機率條精確加總 58% + 34% + 8% = 100% -->
-                          <div style="display:flex; justify-content:space-between; font-size:8.5px; font-weight:700; color:#4A5A5E;">
-                            <span style="color:#16523C; font-weight:800;">一般紙類 58%</span>
-                            <span>紙容器 34%</span>
-                            <span>其他 8%</span>
-                          </div>
-                          <div style="display:flex; height:6px; border-radius:3px; overflow:hidden; background:#EAE4D5;">
-                            <div style="width:58%; background:#1D6B4E;"></div>
-                            <div style="width:34%; background:#94A3B8;"></div>
-                            <div style="width:8%; background:#CBD5E1;"></div>
+
+                          <!-- 機率條與色點圖例（精確加總 58% + 34% + 8% = 100%） -->
+                          <div style="border-top:1px solid #F0EAE0; padding-top:10px; display:flex; flex-direction:column; gap:6px;">
+                            <div style="display:flex; height:8px; border-radius:4px; overflow:hidden; background:#EAE4D5;">
+                              <div style="width:58%; background:#1D6B4E;"></div>
+                              <div style="width:34%; background:#94A3B8;"></div>
+                              <div style="width:8%; background:#CBD5E1;"></div>
+                            </div>
+                            <div style="display:flex; align-items:center; justify-content:space-between; font-size:8.5px; font-weight:700; color:#4A5A5E; line-height:1.2;">
+                              <span style="display:inline-flex; align-items:center; gap:4px; color:#16523C; font-weight:800; white-space:nowrap;">
+                                <span style="width:6px; height:6px; border-radius:2px; background:#1D6B4E; flex-shrink:0;"></span>一般紙類 58%
+                              </span>
+                              <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;">
+                                <span style="width:6px; height:6px; border-radius:2px; background:#94A3B8; flex-shrink:0;"></span>紙容器 34%
+                              </span>
+                              <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;">
+                                <span style="width:6px; height:6px; border-radius:2px; background:#CBD5E1; flex-shrink:0;"></span>其他 8%
+                              </span>
+                            </div>
                           </div>
                         </div>
 
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:9.5px; font-weight:800; text-align:center;">
-                          <div style="background:#FFFFFF; border:1px solid #CFC7B4; border-radius:6px; padding:6px; color:#4A5A5E;">○ AI 判斷正確</div>
-                          <div style="background:#16523C; color:#FFFFFF; border-radius:6px; padding:6px;">× AI 判斷錯了</div>
+                        <!-- 雙按鈕（統一 30px 高度與 1px 邊框，嚴格對齊） -->
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; flex-shrink:0;">
+                          <div style="height:30px; background:#FFFFFF; border:1px solid #CFC7B4; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:9.5px; font-weight:800; color:#4A5A5E; white-space:nowrap;">○ AI 判斷正確</div>
+                          <div style="height:30px; background:#16523C; border:1px solid #16523C; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:9.5px; font-weight:800; color:#FFFFFF; white-space:nowrap;">× AI 判斷錯了</div>
                         </div>
 
-                        <div style="background:#EEF6F1; border-radius:6px; padding:7px 9px; font-size:9px; font-weight:700; color:#16523C; line-height:1.42;">
+                        <div style="flex-shrink:0; background:#EEF6F1; border:1px solid #D5E8DD; border-radius:7px; padding:8px 10px; font-size:9px; font-weight:700; color:#16523C; line-height:1.45;">
                           抓到錯誤！內層有防水塑膠膜，鏡頭看不穿，必須獨立分成紙容器類。
                         </div>
                       </div>
@@ -675,9 +670,9 @@
           </div>
 
           <!-- =================================================
-               底部三欄（等寬 1:1:1、統一高 176 px，外框大小完全一致）
+               底部三欄（等寬 1:1:1、統一高 192 px，外框大小完全一致）
                ================================================= -->
-          <div style="height:176px; margin-top:14px; display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; flex-shrink:0;">
+          <div style="height:192px; margin-top:16px; display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; flex-shrink:0;">
 
             <!-- 欄 1｜對應 108 課綱（僅留領域與學習代碼） -->
             <section class="info-card">

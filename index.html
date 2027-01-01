@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow">
+  <title>巷弄裡的綠色職人：拾起未來</title>
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入清晰易讀的繁體中文與英數字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    // 收斂為單主色（森林綠）＋溫潤紙色與深墨字，大幅降低視覺雜訊並符合 WCAG AA 高對比
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+            colors: {
+              cream: '#FAF8F3',
+              sand: '#F3EFE4',
+              ink: '#1E292B',
+              subink: '#4A5A5E',
+              leaf: {
+                50: '#EEF6F1',
+                100: '#D4E8DC',
+                500: '#277A5A',
+                600: '#1D6B4E',
+                700: '#16523C',
+              },
+              coral: {
+                50: '#FEF2F0',
+                500: '#B93C2C',
+                600: '#9E382A',
+              }
+            },
+            boxShadow: {
+              card: '0 4px 18px -4px rgba(30, 41, 43, 0.06), 0 1px 4px rgba(30, 41, 43, 0.04)',
+              soft: '0 12px 28px -10px rgba(29, 107, 78, 0.16)',
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    /* =========================================================
+       內建保底 CSS：乾淨紙色底、零噪點背景，確保離線時核心排版不壞
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #FAF8F3;
+      color: #1E292B;
+      font-family: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 鍵盤操作無障礙高對比焦點框 */
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #1D6B4E;
+      outline-offset: 2px;
+    }
+
+    /* 第 3 關：壓扁反光透明瓶斜紋干擾背景 */
+    .bg-pattern-stripe {
+      background-color: #E5E7EB;
+      background-image: repeating-linear-gradient(
+        45deg,
+        #E5E7EB,
+        #E5E7EB 10px,
+        #CBD5E1 10px,
+        #CBD5E1 20px
+      );
+    }
+
+    /* 關卡與區塊柔和淡入 */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* AI 掃描光條動畫（統一改為森林綠色系） */
+    .scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #1D6B4E, #45A17D, #1D6B4E, transparent);
+      box-shadow: 0 0 12px rgba(29, 107, 78, 0.7);
+      animation: scanMove 0.65s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes scanMove {
+      0% { top: 8%; opacity: 0.45; }
+      50% { top: 86%; opacity: 1; }
+      100% { top: 8%; opacity: 0.45; }
+    }
+
+    /* 滑桿放大圓點，方便手指與電子白板拖曳 */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #1D6B4E;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #1D6B4E;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    /* 開啟彈窗時鎖定背景捲動 */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* 螢幕端隱藏列印專用容器 */
+    #print-card-root {
+      display: none;
+    }
+
+    /* =========================================================
+       純 CSS 列印規範：A4 橫式對折大字小卡（16pt / 1.5 行距 / 15mm 留白）
+       ========================================================= */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        color: #111827 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #print-card-root {
+        display: block !important;
+        width: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .print-sheet {
+        width: 297mm !important;
+        height: 208mm !important; /* 預留 2mm 避免瀏覽器多吐空白頁 */
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        page-break-after: always;
+        break-after: page;
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 16pt !important;
+        line-height: 1.5 !important;
+        overflow: hidden !important;
+      }
+
+      .print-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .print-panel {
+        padding: 15mm !important;
+        height: 208mm !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        background: #FFFFFF !important;
+        color: #111827 !important;
+      }
+
+      .print-panel-cover {
+        background: #EEF7F2 !important;
+      }
+
+      .print-fold {
+        border-right: 1.5pt dashed #6B7280 !important;
+      }
+
+      /* 確保黑白或省墨列印仍有清晰邊框與大字層級 */
+      .print-badge-dark {
+        display: inline-block !important;
+        padding: 4pt 10pt !important;
+        border-radius: 8pt !important;
+        background: #16523C !important;
+        color: #FFFFFF !important;
+        font-size: 16pt !important;
+        font-weight: 900 !important;
+        border: 1.5pt solid #16523C !important;
+      }
+
+      .print-badge-ink {
+        display: inline-block !important;
+        padding: 4pt 10pt !important;
+        border-radius: 8pt !important;
+        background: #111827 !important;
+        color: #FFFFFF !important;
+        font-size: 16pt !important;
+        font-weight: 900 !important;
+      }
+
+      .print-box {
+        border: 1.5pt solid #374151 !important;
+        border-radius: 10pt !important;
+        padding: 10pt 12pt !important;
+        background: #FFFFFF !important;
+      }
+
+      .print-box-warm {
+        border: 2pt solid #8E4F0A !important;
+        border-radius: 10pt !important;
+        padding: 10pt 12pt !important;
+        background: #FFF8EB !important;
+      }
+
+      .print-box-ok {
+        border: 2pt solid #16523C !important;
+        border-radius: 10pt !important;
+        padding: 9pt 11pt !important;
+        background: #EEF7F2 !important;
+      }
+
+      .print-box-no {
+        border: 2pt solid #9E382A !important;
+        border-radius: 10pt !important;
+        padding: 9pt 11pt !important;
+        background: #FEF2F0 !important;
+      }
+
+      .print-phone-box {
+        border: 2pt solid #16523C !important;
+        border-radius: 10pt !important;
+        padding: 10pt 12pt !important;
+        background: #16523C !important;
+        color: #FFFFFF !important;
+      }
+
+      .print-title-xl {
+        font-size: 30pt !important;
+        line-height: 1.25 !important;
+        font-weight: 900 !important;
+        color: #111827 !important;
+      }
+
+      .print-text-body {
+        font-size: 16pt !important;
+        line-height: 1.5 !important;
+      }
+
+      .print-text-sm {
+        font-size: 14pt !important;
+        line-height: 1.45 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       頂部固定導覽列：統一單主色，無多色膠囊干擾
+       ========================================================= -->
+  <header class="no-print sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-[#E5DEC9]">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="goTab('step1')" class="flex items-center gap-2.5 text-left rounded-2xl p-1 -ml-1 hover:bg-white/70 transition">
+          <div class="w-10 h-10 rounded-xl bg-leaf-600 text-white flex items-center justify-center shrink-0">
+            <!-- 資源循環圓弧＋嫩芽圖示（象徵綠色職人與拾起未來） -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 11a8 8 0 0 0-14.5-4.6" />
+              <path d="M5.5 3.5v3h3" />
+              <path d="M4 13a8 8 0 0 0 14.5 4.6" />
+              <path d="M18.5 20.5v-3h-3" />
+              <path d="M12 16v-5.5" />
+              <path d="M12 11.8c0-2.3 1.9-3.6 3.8-3.3-.1 2.1-1.5 3.3-3.8 3.3Z" fill="currentColor" fill-opacity="0.28" />
+              <path d="M12 13.3c0-1.9-1.7-3-3.3-2.8.1 1.8 1.3 2.8 3.3 2.8Z" fill="currentColor" fill-opacity="0.28" />
+            </svg>
+          </div>
+          <div class="text-base sm:text-xl font-black tracking-tight text-ink leading-snug">
+            <span>巷弄裡的綠色職人：</span><span class="inline-block">拾起未來</span>
+          </div>
+        </button>
+
+        <div class="ml-auto flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="text-sm sm:text-base font-bold text-leaf-700" aria-live="polite">
+            <span id="star-count">已完成 0 / 4 關</span>
+          </div>
+          <button type="button" onclick="openModal('modal-clear')" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-white hover:bg-coral-50 text-subink hover:text-coral-600 border border-[#DCD4C0] hover:border-coral-500 text-sm font-bold transition">
+            重新開始
+          </button>
+        </div>
+      </div>
+
+      <!-- 四關卡切換（全數統一森林綠選中態，不再換關卡就換顏色） -->
+      <nav class="mt-3 grid grid-cols-4 gap-1.5 sm:gap-2.5" aria-label="關卡切換">
+        <button type="button" data-tab="step1" onclick="goTab('step1')" class="nav-btn min-h-[48px] px-1 sm:px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 bg-leaf-600 text-white">
+          <span class="text-sm font-black">1</span>
+          <span class="leading-tight whitespace-nowrap">認識夥伴</span>
+        </button>
+        <button type="button" data-tab="step2" onclick="goTab('step2')" class="nav-btn min-h-[48px] px-1 sm:px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 bg-white text-ink border border-[#DCD4C0] hover:border-leaf-600">
+          <span class="text-sm font-black">2</span>
+          <span class="leading-tight whitespace-nowrap">分類挑戰</span>
+        </button>
+        <button type="button" data-tab="step3" onclick="goTab('step3')" class="nav-btn min-h-[48px] px-1 sm:px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 bg-white text-ink border border-[#DCD4C0] hover:border-leaf-600">
+          <span class="text-sm font-black">3</span>
+          <span class="leading-tight whitespace-nowrap">考考 AI</span>
+        </button>
+        <button type="button" data-tab="step4" onclick="goTab('step4')" class="nav-btn min-h-[48px] px-1 sm:px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 bg-white text-ink border border-[#DCD4C0] hover:border-leaf-600">
+          <span class="text-sm font-black">4</span>
+          <span class="leading-tight whitespace-nowrap">做張小卡</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       主互動內容區
+       ========================================================= -->
+  <main class="no-print flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8">
+
+    <!-- =======================================================
+         第 1 關：認識夥伴
+         ======================================================= -->
+    <section id="panel-step1" class="tab-panel fade-in space-y-6">
+      <!-- 左右平衡的主視覺橫幅：補齊右側清楚插畫，不再留下空洞 -->
+      <div class="bg-leaf-700 text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-soft">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-3">
+            <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-snug">
+              <span>巷弄裡的綠色職人：</span><span class="inline-block">拾起未來</span>
+            </h1>
+            <p class="text-base sm:text-lg font-bold text-leaf-50 leading-relaxed">
+              點開四個關卡，一起認識幫地球留住資源、拾起美好未來的夥伴。
+            </p>
+            <p class="text-base text-leaf-100 leading-relaxed">
+              你有沒有在巷子裡看過推著手推車、或騎著機車整理紙箱和瓶罐的阿姨和阿伯？
+              他們每天靠著好眼力和雙手，幫城市把可以再利用的東西仔細分出來。完成四個關卡，就能獲得「巷弄裡的分類高手」稱號，還能做出一張大字小卡送給社區長輩！
+            </p>
+          </div>
+
+          <!-- 右側清楚呈現的友善插畫卡 -->
+          <div class="md:col-span-5 flex justify-center md:justify-end" aria-hidden="true">
+            <div class="w-full max-w-[280px] bg-white/12 border border-white/25 rounded-2xl p-5 flex flex-col items-center gap-3">
+              <svg class="w-44 h-32 text-white" viewBox="0 0 200 130" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                <!-- 整理好的紙箱與寶特瓶 -->
+                <rect x="64" y="42" width="42" height="36" rx="5" fill="#FAF8F3" fill-opacity="0.2" />
+                <path d="M64 56h42" stroke-opacity="0.7" />
+                <rect x="112" y="28" width="38" height="50" rx="5" fill="#D4E8DC" fill-opacity="0.3" />
+                <path d="M124 28v-8h14v8" />
+                <!-- 手推車車身與輪子 -->
+                <path d="M22 28h20l16 58h96l16-42H54" />
+                <circle cx="72" cy="106" r="10" fill="#16523C" />
+                <circle cx="144" cy="106" r="10" fill="#16523C" />
+                <!-- 小綠葉象徵資源循環 -->
+                <path d="M168 18c-12 2-18 10-16 20 10 2 18-4 16-20Z" fill="#D4E8DC" />
+                <path d="M152 38l10-10" stroke="#16523C" stroke-width="3" />
+              </svg>
+              <div class="text-sm font-bold text-leaf-50 text-center">
+                四個關卡・體驗分類與資源循環
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 任務一：統一使用「100 大袋」與「%」百分比 -->
+      <div class="bg-white rounded-3xl border border-[#E2DAC8] p-5 sm:p-8 shadow-card space-y-5">
+        <div class="space-y-2">
+          <div class="text-sm font-black tracking-wide text-leaf-700">任務一｜猜猜他們幫了多少忙</div>
+          <h2 class="text-xl sm:text-2xl font-black text-ink leading-snug">
+            如果把全臺灣一年回收的東西分成 100 大袋，他們幫忙整理了幾袋？
+          </h2>
+          <p class="text-base text-ink leading-relaxed">
+            全臺灣各地回收系統（包含民間回收廠、社區、工廠和清潔隊等）一年收到的回收物，我們先把它當成 <strong>100 大袋（100%）</strong>。
+            其中，平常跟著垃圾車一起跑的<strong>清潔隊資源回收車</strong>，一年大約收了 <strong>10 袋（約 10%）</strong>。
+          </p>
+          <p class="text-base text-subink leading-relaxed">
+            那在巷弄裡整理紙箱和瓶罐、有向政府登記的回收阿姨和阿伯，你猜他們一年加起來幫忙整理了幾袋（占百分之多少）？拖動下面的圓點猜猜看！
+          </p>
+        </div>
+
+        <div class="bg-sand/70 rounded-2xl p-5 border border-[#E2DAC8] space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <label for="guess-slider" class="text-base font-bold text-ink">我猜他們幫忙整理了：</label>
+            <span id="guess-val" class="text-2xl sm:text-3xl font-black text-leaf-700">3 袋（3%）</span>
+          </div>
+          <input type="range" id="guess-slider" min="0" max="20" step="1" value="3" class="w-full h-3.5 bg-[#DCD4C0] rounded-full appearance-none cursor-pointer" oninput="onGuessChange(this.value)" />
+          <div class="flex justify-between text-sm font-bold text-subink">
+            <span>0 袋（0%）</span>
+            <span>10 袋（10%，跟清潔隊差不多）</span>
+            <span>20 袋（20%）</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+            <button type="button" onclick="revealGuess()" class="min-h-[50px] px-6 py-3 rounded-xl bg-leaf-600 hover:bg-leaf-700 text-white text-base font-bold transition active:scale-[0.98]">
+              看看真正的答案
+            </button>
+            <div id="guess-reply" class="text-base font-bold text-leaf-700" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- 揭曉區：單色系長條圖（灰 vs 綠）＋ 一致用 % 呈現的 3 張事實卡 -->
+        <div id="guess-reveal" class="hidden fade-in bg-leaf-50 border border-leaf-100 rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap justify-between gap-1 text-base font-bold text-ink">
+                <span>清潔隊資源回收車</span>
+                <span class="text-subink">每 100 袋裡約 10 袋（約 10%）</span>
+              </div>
+              <div class="w-full h-5 bg-white rounded-lg overflow-hidden border border-[#D4E8DC]">
+                <div class="h-full bg-[#64748B] rounded-lg" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap justify-between gap-1 text-base font-bold text-ink">
+                <span>有向政府登記的巷弄回收夥伴</span>
+                <span class="text-leaf-700">每 100 袋裡約 9 袋（約 9%）</span>
+              </div>
+              <div class="w-full h-5 bg-white rounded-lg overflow-hidden border border-[#D4E8DC]">
+                <div class="h-full bg-leaf-600 rounded-lg" style="width: 93%"></div>
+              </div>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                這還只算「有向政府登記」的夥伴喔！光是他們一年整理的回收量，就已經跟全臺清潔隊的回收車差不多多了。
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="bg-white rounded-2xl p-4 border border-leaf-100">
+              <div class="text-xl font-black text-leaf-700">約 70% 是女性</div>
+              <div class="text-base text-ink mt-1">多數是阿姨和阿嬤，大家平均年齡約 69 歲，跟阿公阿嬤差不多年紀。</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-leaf-100">
+              <div class="text-xl font-black text-leaf-700">約 48% 月收不到 3,000 元</div>
+              <div class="text-base text-ink mt-1">雖然每天整理許多回收物，但因為回收單價不高，每個月賣得的收入很有限。</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-leaf-100">
+              <div class="text-xl font-black text-leaf-700">約 81% 不知道加碼方案</div>
+              <div class="text-base text-ink mt-1">政府其實有「加碼收購」補助，但多數長輩沒聽過，或覺得申請流程太複雜。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 任務二：認識臺灣與國外的稱呼 -->
+      <div class="bg-white rounded-3xl border border-[#E2DAC8] p-5 sm:p-8 shadow-card space-y-5">
+        <div class="space-y-2">
+          <div class="text-sm font-black tracking-wide text-leaf-700">任務二｜認識不同場合與國家的稱呼</div>
+          <h2 class="text-xl sm:text-2xl font-black text-ink leading-snug">
+            大家怎麼稱呼這群幫忙做回收的夥伴？
+          </h2>
+          <p class="text-base text-subink leading-relaxed">
+            在臺灣的生活、政策文件，以及美國、巴西等國家，人們會在不同場合使用不同的稱呼來表達尊重。點下面卡片，看看每個名字怎麼使用！
+          </p>
+        </div>
+
+        <div id="name-buttons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- JS 動態生成 6 張稱呼卡 -->
+        </div>
+
+        <div id="name-detail" class="bg-sand/70 rounded-2xl p-5 border border-[#E2DAC8] text-base text-subink leading-relaxed" aria-live="polite">
+          點選上面任一張卡片，就能看到這個稱呼是在什麼場合使用、代表什麼意思。
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button type="button" onclick="goTab('step2')" class="w-full sm:w-auto min-h-[52px] px-8 py-3 rounded-xl bg-leaf-600 hover:bg-leaf-700 text-white text-base sm:text-lg font-bold transition inline-flex items-center justify-center gap-2">
+            下一關：動手玩分類挑戰 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         第 2 關：分類挑戰
+         ======================================================= -->
+    <section id="panel-step2" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl border border-[#E2DAC8] p-5 sm:p-8 shadow-card space-y-5">
+        <div class="space-y-2">
+          <div class="text-sm font-black tracking-wide text-leaf-700">第 2 關｜動手算算看</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-ink">
+            分類挑戰：把回收整理好，賣價真的差很多嗎？
+          </h2>
+          <p class="text-base text-subink leading-relaxed">
+            先決定今天用什麼工具搬運、要拿到哪裡賣，再把回收物放上車。試著按下「幫它整理好」，看看撕掉膠帶、洗淨壓扁後，能多賣多少錢！
+          </p>
+        </div>
+
+        <!-- 步驟 1 與步驟 2：全數統一森林綠選中態 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-sand/70 rounded-2xl p-4 border border-[#E2DAC8] space-y-2.5">
+            <div class="text-base font-black text-ink">步驟 1：選一輛交通工具體驗</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="btn-north" onclick="setVehicle('north')" class="min-h-[82px] p-3 rounded-xl border-2 border-leaf-600 bg-leaf-50 text-left transition">
+                <div class="text-base font-black text-ink">手推車</div>
+                <div class="text-sm text-subink leading-snug mt-0.5">窄巷短程常見・遊戲上限 25 公斤</div>
+              </button>
+              <button type="button" id="btn-cs" onclick="setVehicle('cs')" class="min-h-[82px] p-3 rounded-xl border border-[#DCD4C0] bg-white text-left transition hover:border-leaf-600">
+                <div class="text-base font-black text-ink">機車</div>
+                <div class="text-sm text-subink leading-snug mt-0.5">路程較遠常用・遊戲上限 40 公斤</div>
+              </button>
+            </div>
+            <p class="text-sm text-subink leading-snug">
+              真實世界裡各地都有人推車或騎車，每輛車能載的重量也不同；這裡先用固定公斤數來體驗搬運限制。
+            </p>
+          </div>
+
+          <div class="bg-sand/70 rounded-2xl p-4 border border-[#E2DAC8] space-y-2.5">
+            <div class="text-base font-black text-ink">步驟 2：選要拿到哪裡賣</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="btn-market" onclick="setSellMode('market')" class="min-h-[82px] p-3 rounded-xl border-2 border-leaf-600 bg-leaf-50 text-left transition">
+                <div class="text-base font-black text-ink">一般回收站</div>
+                <div class="text-sm text-subink leading-snug mt-0.5">街上常見的回收場，照當天行情算錢</div>
+              </button>
+              <button type="button" id="btn-bonus" onclick="setSellMode('bonus')" class="min-h-[82px] p-3 rounded-xl border border-[#DCD4C0] bg-white text-left transition hover:border-leaf-600">
+                <div class="text-base font-black text-ink">政府加碼收購</div>
+                <div class="text-sm text-subink leading-snug mt-0.5">政府對指定品項（如紙餐盒）用較高價收購</div>
+              </button>
+            </div>
+            <p class="text-sm text-subink leading-snug">
+              你可以隨時切換這兩個選項，比較同一車回收物賣到不同地方的總金額。
+            </p>
+          </div>
+        </div>
+
+        <div id="bonus-hint" class="hidden bg-leaf-50 border border-leaf-100 rounded-2xl px-4 py-3 text-sm sm:text-base font-bold text-leaf-700 leading-relaxed">
+          提醒：政府加碼收購主要針對「紙便當盒、部分塑膠瓶罐、鐵鋁罐和玻璃」，大家最常撿到的「一般紙箱和報紙」不在加碼名單裡（每人每月補助上限 5,000 元）。
+        </div>
+      </div>
+
+      <!-- 主挑戰區：左選物、右整理車 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-[#E2DAC8] p-5 sm:p-6 shadow-card space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-lg sm:text-xl font-black text-ink">步驟 3：選擇要放上車的回收物</h3>
+            <p class="text-sm sm:text-base text-subink">
+              點「＋ 放上車」增加數量，想取消或減少可以直接點「－」。剛放上車都是還沒整理的狀態，接著到右邊幫它們整理好。
+            </p>
+          </div>
+
+          <div id="item-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- JS 動態生成 6 樣回收物（含觸控友善加減數量鈕） -->
+          </div>
+
+          <!-- 突發狀況區：抽到的卡片直接清楚列在按鈕下方，不跳彈窗打斷 -->
+          <div class="bg-sand/80 border border-[#E2DAC8] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="text-base font-black text-ink">想體驗巷弄裡的真實突發狀況嗎？</div>
+                <div class="text-sm text-subink">按一下抽卡，看看下雨、價格變動或日常狀況會怎麼影響工作。</div>
+              </div>
+              <button type="button" onclick="drawWeatherCard()" class="min-h-[48px] px-5 py-2.5 rounded-xl bg-white hover:bg-leaf-50 text-ink border-2 border-ink text-base font-bold transition shrink-0 active:scale-[0.98]">
+                抽一張突發狀況
+              </button>
+            </div>
+
+            <!-- 抽到的突發狀況卡片直接展開在這裡 -->
+            <div id="drawn-weather-box" class="hidden fade-in bg-white border-2 border-leaf-600 rounded-2xl p-4 space-y-2.5" aria-live="polite">
+              <!-- JS 即時渲染抽到的卡片 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側我的車車 -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-[#E2DAC8] p-5 sm:p-6 shadow-card flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-black text-ink">我的車車</h3>
+              <button type="button" onclick="clearCart()" class="min-h-[40px] px-3 py-1 rounded-xl text-sm font-bold text-coral-600 hover:bg-coral-50 transition">
+                全部清空
+              </button>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-sm sm:text-base font-bold">
+                <span id="cart-vehicle-name">手推車重量</span>
+                <span id="cart-weight" class="text-leaf-700">0 / 25 公斤</span>
+              </div>
+              <div class="w-full h-4 bg-[#EAE4D5] rounded-lg overflow-hidden">
+                <div id="cart-weight-bar" class="h-full bg-leaf-600 rounded-lg transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="overweight-banner" class="hidden rounded-2xl p-3.5 bg-coral-50 border border-coral-500 text-sm sm:text-base font-bold text-coral-600 leading-relaxed">
+              超過手推車設定的 25 公斤囉！請先拿掉幾樣，或換成機車。
+            </div>
+
+            <div id="weather-banner" class="hidden rounded-2xl p-3.5 bg-sand border border-[#C8BFA8] text-sm sm:text-base text-ink leading-relaxed flex flex-col gap-2">
+              <div id="weather-banner-text" class="font-bold"></div>
+              <button type="button" onclick="clearWeather()" class="self-start text-sm underline font-bold text-leaf-700 hover:text-ink">
+                恢復平常天氣與行情
+              </button>
+            </div>
+
+            <!-- 手機與平板自然展開免雙層捲軸卡手，僅在電腦大螢幕限制高度 -->
+            <div id="cart-list" class="space-y-3 lg:max-h-[460px] lg:overflow-y-auto lg:pr-1">
+              <!-- JS 渲染 -->
+            </div>
+          </div>
+
+          <div class="bg-leaf-50 border border-leaf-100 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div id="step2-badge-banner" class="hidden rounded-xl bg-white border border-leaf-600 px-3.5 py-2.5 text-sm sm:text-base font-black text-leaf-700">
+              ★ 恭喜獲得「分類小高手」徽章！
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span id="total-label" class="text-base font-bold text-leaf-700">一般回收站可賣到</span>
+              <span id="total-money" class="text-3xl sm:text-4xl font-black text-leaf-700">0 元</span>
+            </div>
+            <div class="text-sm sm:text-base font-bold text-subink flex flex-col gap-1 border-t border-leaf-100 pt-2.5">
+              <span id="compare-line-1">一般回收站：0 元</span>
+              <span id="compare-line-2">政府加碼算：0 元</span>
+            </div>
+            <button type="button" onclick="finishStep2()" class="w-full min-h-[52px] py-3 rounded-xl bg-leaf-600 hover:bg-leaf-700 text-white text-base font-bold transition">
+              完成挑戰，前往第 3 關 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         第 3 關：考考 AI（大幅精簡：單一流程、單色系、直覺判斷對錯）
+         ======================================================= -->
+    <section id="panel-step3" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl border border-[#E2DAC8] p-5 sm:p-8 shadow-card space-y-6">
+        <div class="space-y-2">
+          <div class="text-sm font-black tracking-wide text-leaf-700">第 3 關｜檢查電腦鏡頭的判斷</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-ink">
+            考考 AI 的眼睛：它說得對不對？
+          </h2>
+          <p class="text-base text-subink leading-relaxed">
+            有些機器會用鏡頭（AI）看外表來分類回收物。請在下面挑一樣物品，先看模擬鏡頭怎麼判斷，再由你當小老師決定它說得對不對！
+          </p>
+        </div>
+
+        <!-- 6 樣物品單一列表（前 2 項為乾淨對照，後 4 項為生活常見難題） -->
+        <div class="space-y-2.5">
+          <div class="text-base font-bold text-ink">步驟 1：選一樣回收物給鏡頭看</div>
+          <div id="ai-sample-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <!-- JS 生成 6 張乾淨物品卡 -->
+          </div>
+        </div>
+
+        <!-- 左右對齊互動區（無多餘彩色方塊與已測清單） -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- 左：模擬鏡頭與掃描鈕 -->
+          <div class="lg:col-span-5 space-y-3">
+            <div id="ai-camera-box" class="relative rounded-2xl border-2 border-[#E2DAC8] bg-white aspect-[4/3] flex flex-col items-center justify-center p-5 overflow-hidden">
+              <div id="ai-scan-line" class="hidden scan-beam"></div>
+              <div id="ai-stage-art" class="w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center"></div>
+              <div id="ai-stage-name" class="mt-2 text-base font-black text-ink text-center bg-white/95 px-3 py-0.5 rounded-lg"></div>
+            </div>
+
+            <button type="button" id="btn-ai-scan" onclick="runAiGuess()" class="w-full min-h-[52px] py-3 rounded-xl bg-leaf-600 hover:bg-leaf-700 text-white text-base sm:text-lg font-bold transition active:scale-[0.98]">
+              步驟 2：讓 AI 鏡頭掃描
+            </button>
+          </div>
+
+          <!-- 右：AI 判斷結果＋小老師判斷對或錯 -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="bg-sand/70 border border-[#E2DAC8] rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="text-base font-black text-ink">AI 鏡頭的判斷結果</div>
+              <div id="ai-claim-box" class="text-base text-subink leading-relaxed">
+                請按下左邊的「讓 AI 鏡頭掃描」，看看它認為這是什麼回收物。
+              </div>
+              <div id="ai-bars" class="hidden space-y-2.5 pt-2 border-t border-[#E2DAC8]"></div>
+            </div>
+
+            <!-- 小老師判斷：乾淨的二選一（對 / 錯） -->
+            <div id="ai-check-box" class="hidden fade-in bg-white border-2 border-leaf-600 rounded-2xl p-5 space-y-4">
+              <div class="text-base sm:text-lg font-black text-ink">步驟 3：換你檢查！你覺得 AI 這樣判斷對不對？</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" id="ai-btn-right" onclick="judgeAi(true)" class="min-h-[52px] px-4 py-3 rounded-xl bg-white border-2 border-[#DCD4C0] hover:border-leaf-600 text-base font-bold text-ink transition">
+                  ○ AI 判斷正確
+                </button>
+                <button type="button" id="ai-btn-wrong" onclick="judgeAi(false)" class="min-h-[52px] px-4 py-3 rounded-xl bg-white border-2 border-[#DCD4C0] hover:border-leaf-600 text-base font-bold text-ink transition">
+                  × AI 判斷錯了
+                </button>
+              </div>
+              <div id="ai-check-feedback" class="hidden rounded-xl p-4 text-base font-bold leading-relaxed space-y-3" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 精簡總結：直接呈現在下方，不藏在次頁籤裡 -->
+      <div class="bg-white rounded-3xl border border-[#E2DAC8] p-5 sm:p-8 shadow-card space-y-5">
+        <h3 class="text-xl sm:text-2xl font-black text-ink">從剛剛的測試可以發現什麼？</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-sand/70 border border-[#E2DAC8] rounded-2xl p-5 space-y-2.5">
+            <div class="text-lg font-black text-ink">AI 鏡頭容易出錯的地方</div>
+            <ul class="space-y-2 text-base text-ink leading-relaxed list-disc pl-5">
+              <li><strong>看不穿內層：</strong>紙便當盒裡有一層薄塑膠膜，只看外表常跟一般紙盒搞混。</li>
+              <li><strong>怕反光和壓扁：</strong>透明寶特瓶壓扁反光時，容易被鏡頭當成金屬罐。</li>
+              <li><strong>摸不到也聞不到：</strong>紙箱沾油、報紙淋濕發霉，單靠拍照很難判斷。</li>
+            </ul>
+          </div>
+
+          <div class="bg-leaf-50 border border-leaf-100 rounded-2xl p-5 space-y-2.5">
+            <div class="text-lg font-black text-leaf-700">回收夥伴的經驗與我們能幫的忙</div>
+            <ul class="space-y-2 text-base text-ink leading-relaxed list-disc pl-5">
+              <li><strong>用手一摸就知道：</strong>摸一下材質和厚度，就能馬上分辨有沒有塑膠膜。</li>
+              <li><strong>懂得現場整理：</strong>知道拆膠帶、分開疊，才能讓資源順利再利用。</li>
+              <li><strong>一起保護雙手：</strong>約 49% 的夥伴曾在分類時割傷手；我們在家先把瓶罐沖乾、把碎玻璃包好，就是最好的幫忙。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button type="button" onclick="goTab('step4')" class="w-full sm:w-auto min-h-[52px] px-8 py-3 rounded-xl bg-leaf-600 hover:bg-leaf-700 text-white text-base sm:text-lg font-bold transition">
+            最後一關：做張大字小卡 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         第 4 關：做張小卡（不預設選好提醒，由學生親自挑選並按完成確認）
+         ======================================================= -->
+    <section id="panel-step4" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl border border-[#E2DAC8] p-5 sm:p-8 shadow-card space-y-5">
+        <div class="space-y-2">
+          <div class="text-sm font-black tracking-wide text-leaf-700">第 4 關｜想一想，做張小卡</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-ink">
+            為什麼要做一張「紙本大字小卡」？
+          </h2>
+          <p class="text-base text-ink leading-relaxed">
+            第 1 關我們看到，許多回收夥伴平均約 69 歲，約 81% 沒聽過政府的加碼收購，也不一定習慣用手機上網查規定。
+            請親自挑 <strong>1 到 3 個重點提醒</strong>、寫一句感謝的話，在下方確認預覽後按下<strong>「我做好我的小卡了！」</strong>，就完成這一關囉！
+          </p>
+        </div>
+
+        <!-- 反思小筆記：明確說明用途與選填性質，降低手機／平板打字壓力 -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div class="text-base font-black text-ink">步驟 1：寫下你的心得筆記（選填）</div>
+            <div class="text-sm text-subink">這兩題不會印在小卡上，會在你「分享到 LINE」或「複製文字」時一起附上，方便跟老師或家人分享！</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-sand/70 rounded-2xl p-4 sm:p-5 border border-[#E2DAC8] space-y-2">
+              <label for="reflect-1" class="block text-base font-bold text-ink">1. 玩完前面三關，哪一個發現最讓你意外？</label>
+              <textarea id="reflect-1" rows="3" oninput="saveReflect()" placeholder="例如：原來他們整理的回收量跟清潔隊差不多，而且紙便當盒裡有塑膠膜..." class="w-full rounded-xl border border-[#CFC7B4] bg-white p-3.5 text-base text-ink focus:border-leaf-600"></textarea>
+            </div>
+            <div class="bg-sand/70 rounded-2xl p-4 sm:p-5 border border-[#E2DAC8] space-y-2">
+              <label for="reflect-2" class="block text-base font-bold text-ink">2. 以後在家整理回收物時，你想先多做哪個小動作幫忙？</label>
+              <textarea id="reflect-2" rows="3" oninput="saveReflect()" placeholder="例如：先把紙箱上的膠帶撕掉、把紙便當盒沖乾淨再疊起來..." class="w-full rounded-xl border border-[#CFC7B4] bg-white p-3.5 text-base text-ink focus:border-leaf-600"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步驟 2：選 1~3 個提醒（必填） + 寫感謝句 -->
+        <div class="space-y-3 pt-1">
+          <div class="text-base font-black text-ink">步驟 2：挑選要放進小卡的內容</div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div id="reminder-section" class="lg:col-span-7 bg-leaf-50 border border-leaf-100 rounded-2xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-base font-black text-leaf-700">請挑 1～3 個提醒放進小卡封底</div>
+                <span id="rem-count" class="text-sm font-bold text-leaf-700">已選 0 / 3</span>
+              </div>
+              <div id="reminder-chips" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- JS 動態生成 6 個提醒選項 -->
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-sand/70 border border-[#E2DAC8] rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <label for="thanks-input" class="block text-base font-black text-ink">寫一句想送給回收夥伴的話</label>
+                <span id="thanks-count" class="text-sm font-bold text-subink">0 / 36 字</span>
+              </div>
+              <input type="text" id="thanks-input" maxlength="36" oninput="updateThanks(this.value)" placeholder="謝謝您讓巷弄變乾淨，辛苦了！" class="w-full min-h-[50px] rounded-xl border border-[#CFC7B4] bg-white px-4 py-3 text-base text-ink focus:border-leaf-600" />
+              <p class="text-sm text-subink leading-relaxed">
+                你打的字會馬上顯示在下面小卡的封底；如果留白，會先放進一句預設感謝話。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 大字好讀小卡即時預覽與確認完成 -->
+      <div class="bg-white rounded-3xl border border-[#E2DAC8] p-5 sm:p-8 shadow-card space-y-5">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-ink">步驟 3：看看你的大字小卡預覽</h3>
+          <p class="text-base text-subink mt-0.5">切換看看「卡片外面」和「卡片裡面」，確認文字都滿意就可以按完成！</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="preview-btn-out" onclick="setCardPreviewTab('out')" class="min-h-[48px] px-3 py-2 rounded-xl text-sm sm:text-base font-bold bg-leaf-600 text-white transition">
+            卡片外面（封面＋封底）
+          </button>
+          <button type="button" id="preview-btn-in" onclick="setCardPreviewTab('in')" class="min-h-[48px] px-3 py-2 rounded-xl text-sm sm:text-base font-bold bg-sand/70 text-ink border border-[#E2DAC8] hover:border-leaf-600 transition">
+            卡片裡面（打開來）
+          </button>
+        </div>
+
+        <!-- 卡片外面（封底＋封面） -->
+        <div id="card-outside" class="grid grid-cols-1 md:grid-cols-2 border-2 border-[#C8BFA8] rounded-2xl overflow-hidden bg-white text-[#111827] shadow-sm">
+          <!-- 封底（左） -->
+          <div class="p-6 sm:p-8 border-b md:border-b-0 md:border-r md:border-dashed border-[#8E8675] flex flex-col justify-between gap-5">
+            <div class="space-y-4">
+              <div id="card-reminders-title" class="print-badge-dark inline-block px-3.5 py-1.5 rounded-xl bg-[#16523C] text-white text-base font-black">
+                一起記住這幾件事
+              </div>
+              <ol id="card-reminders-list" class="print-text-body space-y-3 text-base sm:text-lg font-bold leading-relaxed">
+                <!-- JS 即時填入 -->
+              </ol>
+            </div>
+            <div class="print-box-warm p-4 rounded-2xl bg-[#FFF8EB] border-2 border-[#8E4F0A] space-y-1">
+              <div class="print-text-sm text-sm font-bold text-[#8E4F0A]">小朋友想對您說：</div>
+              <div class="print-text-body text-lg font-black text-[#1E292B] leading-relaxed live-thanks-msg">
+                謝謝您讓巷弄變乾淨，辛苦了！
+              </div>
+            </div>
+          </div>
+
+          <!-- 封面（右） -->
+          <div class="print-panel-cover p-6 sm:p-8 bg-[#EEF6F1] flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <div class="print-text-body text-base font-black text-[#16523C]">大字好讀版</div>
+              <div class="print-title-xl text-3xl sm:text-4xl font-black text-[#111827] leading-tight">
+                回收好賣<br/>分類小卡
+              </div>
+              <p class="print-text-body text-base sm:text-lg font-bold text-[#1F2937] leading-relaxed">
+                告訴您怎麼放比較好賣、<br/>哪些東西政府有加碼收購，<br/>還有免費電話可以直接問。
+              </p>
+            </div>
+            <div class="flex justify-center py-2" aria-hidden="true">
+              <svg class="w-36 h-24 text-[#16523C]" viewBox="0 0 180 110" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 18h22l16 62h86l14-42H48" />
+                <circle cx="62" cy="96" r="9" fill="#FFFFFF" />
+                <circle cx="134" cy="96" r="9" fill="#FFFFFF" />
+                <rect x="62" y="42" width="28" height="30" rx="4" fill="#FFFFFF" />
+                <rect x="96" y="28" width="32" height="44" rx="4" fill="#FFF8EB" stroke="#8E4F0A" />
+              </svg>
+            </div>
+            <div class="border-t-2 border-[#16523C] pt-3 flex flex-wrap items-center justify-between gap-1 text-base font-bold text-[#111827]">
+              <span class="print-text-body">資源回收免費專線</span>
+              <span class="text-xl font-black text-[#16523C]">0800-085717</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片裡面（左：加碼表，右：○×提醒與電話） -->
+        <div id="card-inside" class="hidden grid grid-cols-1 md:grid-cols-2 border-2 border-[#C8BFA8] rounded-2xl overflow-hidden bg-white text-[#111827] shadow-sm">
+          <div class="p-6 sm:p-8 border-b md:border-b-0 md:border-r md:border-dashed border-[#8E8675] flex flex-col justify-between gap-4">
+            <div class="space-y-4">
+              <div class="print-badge-dark inline-block px-3.5 py-1.5 rounded-xl bg-[#16523C] text-white text-base font-black">
+                怎麼分比較好賣？
+              </div>
+              <div class="space-y-3 text-base font-bold leading-relaxed">
+                <div class="print-box print-text-body p-3.5 rounded-xl bg-[#F3F4F6] border-2 border-[#9CA3AF]">
+                  紙箱拆膠帶、報紙分開疊，賣價會比全部混在一起高喔！
+                </div>
+                <div class="print-box-warm print-text-body p-3.5 rounded-xl bg-[#FFF8EB] border-2 border-[#8E4F0A] space-y-1">
+                  <div class="text-[#8E4F0A] font-black">政府加碼收購價（每公斤）：</div>
+                  <div>• 紙便當盒：18 元</div>
+                  <div>• 保麗龍：16 元</div>
+                  <div>• 其他塑膠瓶罐：12 元</div>
+                  <div>• 鐵罐／單色玻璃：7 元</div>
+                  <div>• 鋁罐／雜色玻璃：6 元</div>
+                </div>
+              </div>
+            </div>
+            <p class="print-text-sm text-sm font-bold text-[#374151] leading-relaxed">
+              一般紙箱和報紙沒有加碼；鋁罐賣一般站通常更划算，詳細辦法打免費電話問最準！
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 flex flex-col justify-between gap-4">
+            <div class="space-y-4">
+              <div class="print-badge-ink inline-block px-3.5 py-1.5 rounded-xl bg-[#111827] text-white text-base font-black">
+                整理前看一眼（○ 回收站會收 ／ × 容易被拒收）
+              </div>
+              <div class="space-y-3 text-base font-bold leading-relaxed">
+                <div class="print-box-ok print-text-body flex items-start gap-3 p-3.5 rounded-xl bg-[#EEF6F1] border-2 border-[#16523C]">
+                  <span class="text-2xl font-black text-[#16523C] leading-none shrink-0">○</span>
+                  <span>回收站會收：瓶罐倒乾、紙餐盒沖洗壓扁，好搬又好賣。</span>
+                </div>
+                <div class="print-box-ok print-text-body flex items-start gap-3 p-3.5 rounded-xl bg-[#EEF6F1] border-2 border-[#16523C]">
+                  <span class="text-2xl font-black text-[#16523C] leading-none shrink-0">○</span>
+                  <span>回收站會收：玻璃分顏色放好，碎玻璃用厚紙包好並寫提醒。</span>
+                </div>
+                <div class="print-box-no print-text-body flex items-start gap-3 p-3.5 rounded-xl bg-[#FEF2F0] border-2 border-[#9E382A]">
+                  <span class="text-2xl font-black text-[#9E382A] leading-none shrink-0">×</span>
+                  <span>容易被拒收：沾滿油的紙盒、淋濕發霉的紙箱，常會被退回拒收或扣價。</span>
+                </div>
+              </div>
+            </div>
+            <div class="print-phone-box p-4 rounded-2xl bg-[#16523C] text-white space-y-0.5">
+              <div class="print-text-sm text-base font-bold">免上網・直接免費打電話問</div>
+              <div class="text-2xl sm:text-3xl font-black tracking-wide">0800-085717</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 明確的完成確認按鈕＋保存與分享選項 -->
+        <div class="border-t border-[#E5DEC9] pt-5 space-y-4">
+          <div class="bg-leaf-50 border-2 border-leaf-100 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div id="step4-confirm-title" class="text-lg font-black text-leaf-700">都選好了嗎？確認你的小卡吧！</div>
+              <p id="step4-confirm-desc" class="text-sm sm:text-base text-ink leading-relaxed">
+                只要上面有挑好 1～3 個提醒，按下右邊按鈕就能完成第 4 關。
+              </p>
+            </div>
+            <button type="button" id="btn-confirm-step4" onclick="confirmStep4()" class="min-h-[54px] px-7 py-3 rounded-xl bg-leaf-600 hover:bg-leaf-700 text-white text-base sm:text-lg font-black transition shrink-0 active:scale-[0.98]">
+              ✓ 我做好我的小卡了！
+            </button>
+          </div>
+
+          <!-- 四關全通關慶祝橫幅（完成 4 / 4 關後自動顯示） -->
+          <div id="all-clear-banner" class="hidden fade-in bg-leaf-700 text-white rounded-2xl p-5 sm:p-6 space-y-1.5 shadow-soft" aria-live="polite">
+            <div class="text-xl sm:text-2xl font-black">★ 恭喜全部通關！獲得「巷弄裡的分類高手」稱號！</div>
+            <p class="text-sm sm:text-base text-leaf-50 leading-relaxed">
+              你已經認識了巷弄裡的綠色職人、體驗過細分類與 AI 測試，還完成了大字好讀小卡。別忘了存成圖片或分享給家人喔！
+            </p>
+          </div>
+
+          <!-- 保存與分享區（貼近小學生使用習慣：存圖、傳 LINE、請大人印 PDF） -->
+          <div id="step4-share-box" class="bg-sand/70 border border-[#E2DAC8] rounded-2xl p-5 space-y-3">
+            <div class="space-y-0.5">
+              <div class="text-base font-black text-ink">把做好的小卡存下來，或傳給家人和老師</div>
+              <p class="text-sm text-subink">你可以直接存成圖片留念、透過 LINE 傳給家人看，或存成 PDF 請老師、爸爸媽媽幫忙印成紙本小卡！</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <button type="button" onclick="downloadCardImage()" class="min-h-[50px] px-4 py-2.5 rounded-xl bg-leaf-600 hover:bg-leaf-700 text-white text-base font-bold transition inline-flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                存成圖片（PNG）
+              </button>
+              <button type="button" onclick="shareToLine()" class="min-h-[50px] px-4 py-2.5 rounded-xl bg-white hover:bg-leaf-50 text-leaf-700 border-2 border-leaf-600 text-base font-bold transition inline-flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                分享到 LINE
+              </button>
+              <button type="button" onclick="printCard()" class="min-h-[50px] px-4 py-2.5 rounded-xl bg-white hover:bg-sand text-ink border border-[#CFC7B4] text-base font-bold transition inline-flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                存成 PDF（請大人印）
+              </button>
+              <button type="button" onclick="copyMySummary()" class="min-h-[50px] px-4 py-2.5 rounded-xl bg-white hover:bg-sand text-ink border border-[#CFC7B4] text-base font-bold transition inline-flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                複製學習紀錄
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 專供列印使用之 A4 橫式雙頁容器 -->
+  <div id="print-card-root"></div>
+
+  <!-- =========================================================
+       頁尾：僅留作品名與低調文字鈕
+       ========================================================= -->
+  <footer class="no-print border-t border-[#E5DEC9] bg-white/90 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-subink">
+      <div class="font-bold text-ink">
+        《巷弄裡的綠色職人：拾起未來》
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <button type="button" onclick="openModal('modal-teacher')" class="font-bold text-leaf-700 underline hover:text-leaf-600 py-1">
+          給老師的教學說明與資料來源
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       彈窗群（皆支援：右上角關閉、主按鈕關閉、點背景關閉、Esc 關閉）
+       ========================================================= -->
+
+  <!-- 1. 給老師的教學說明與資料來源彈窗（完整作品副標僅呈現於此） -->
+  <div id="modal-teacher" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title" onclick="handleBackdropClick(event, 'modal-teacher')" class="no-print hidden fixed inset-0 z-50 bg-ink/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-[#E2DAC8] fade-in space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-[#E5DEC9] pb-4">
+        <div class="space-y-1">
+          <h3 id="teacher-modal-title" class="text-xl sm:text-2xl font-black text-ink">給老師的教學說明與資料來源</h3>
+          <div class="text-sm sm:text-base font-bold text-leaf-700">
+            《巷弄裡的綠色職人：拾起未來》——跨世代資源循環與公正轉型數位教案
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('modal-teacher')" class="w-11 h-11 rounded-full hover:bg-sand text-ink font-bold text-lg flex items-center justify-center shrink-0" aria-label="關閉視窗">✕</button>
+      </div>
+
+      <div class="space-y-6 text-base text-ink leading-relaxed">
+        <!-- 一、課堂使用建議 -->
+        <section class="space-y-2.5">
+          <h4 class="text-lg font-black text-leaf-700">一、適用對象與課堂進行方式</h4>
+          <p class="text-ink">
+            本教案專為<strong>國小五、六年級學生（10–12 歲）</strong>設計，也適合延伸作為親子共學教材。建議搭配綜合活動、自然科學、社會領域或校訂彈性課程，以 <strong>2 節課（約 80 分鐘）</strong>完整帶領；若僅有 1 節課，亦可挑選第 1、2 關搭配討論進行。
+          </p>
+          <div class="bg-sand/70 border border-[#E2DAC8] rounded-2xl p-4 space-y-1.5 text-sm sm:text-base">
+            <div><strong>• 第 1 關「認識夥伴」（約 12 分鐘）：</strong>用 100 大袋比例圖翻轉刻板印象，並認識臺灣與國際間表達尊重的稱呼。</div>
+            <div><strong>• 第 2 關「分類挑戰」（約 28 分鐘）：</strong>動手配置載重、比較整理前後的價差與政府保價收購，並抽卡體會天氣與行情波動的影響。</div>
+            <div><strong>• 第 3 關「考考 AI」（約 22 分鐘）：</strong>透過模擬鏡頭對照乾淨與生活難題物品，理解 AI 影像辨識的限制與人力細分類的專業價值。</div>
+            <div><strong>• 第 4 關「做張小卡」（約 18 分鐘）：</strong>引導反思日常行動，並讓學生親手挑選提醒、寫下感謝句，存成圖片或透過 LINE 與家人分享，也能存成 PDF 由老師或家長協助列印成紙本大字對折小卡。</div>
+          </div>
+          <p class="text-sm text-subink">
+            本網頁為純前端設計，不需申請帳號或登入，也不會將學生填寫內容上傳伺服器，所有進度僅暫存於目前使用的瀏覽器中。
+          </p>
+        </section>
+
+        <!-- 二、教學語氣與引導原則 -->
+        <section class="space-y-2 border-t border-[#EAE4D5] pt-5">
+          <h4 class="text-lg font-black text-leaf-700">二、教學語氣與課堂引導建議</h4>
+          <p>
+            討論資收個體戶（拾荒者）時，建議以<strong>平等、尊重與中性</strong>的語氣切入，肯定他們在資源循環體系中的專業付出，避免使用帶有憐憫或沉重標籤的詞彙。課堂最後可順著「從自己看到的現象 → 理解系統與制度 → 回家能多做的一個小動作」的順序引導分享，幫助孩子把同理心轉化為具體且友善的日常行動。
+          </p>
+        </section>
+
+        <!-- 三、108 課綱對應 -->
+        <section class="space-y-2.5 border-t border-[#EAE4D5] pt-5">
+          <h4 class="text-lg font-black text-leaf-700">三、對應 108 課綱學習重點（國小第三學習階段）</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-ink">
+            <li><strong>社會領域（3c-Ⅲ-1、3d-Ⅲ-1、Aa-Ⅲ-1～4）：</strong>聆聽他人意見、關注家鄉與社會中的多元角色，並思考如何透過合作與日常行動促進社會共融。</li>
+            <li><strong>自然科學領域（INg-Ⅲ-3、INg-Ⅲ-4）：</strong>認識生活中常見塑膠、金屬、紙類與紙容器的材質差異，理解細分類與減少污染對資源再利用的重要性。</li>
+            <li><strong>環境教育議題（環E14）：</strong>覺知人類生活與資源消耗的關聯，養成愛惜資源、落實垃圾分類與支持資源循環的生活習慣。</li>
+            <li><strong>人權教育議題（人E4、人E5、人E7）：</strong>欣賞並尊重不同職業與年齡層的貢獻，覺察日常生活中可能存在的刻板印象，學習以平等態度與他人互動。</li>
+          </ul>
+        </section>
+
+        <!-- 四、實證數據與價格來源 -->
+        <section class="space-y-3 border-t border-[#EAE4D5] pt-5">
+          <h4 class="text-lg font-black text-leaf-700">四、教案數據與回收行情來源</h4>
+          <ul class="list-disc pl-5 space-y-2 text-ink">
+            <li>
+              <strong>環境部資源循環署公開統計（112 年）：</strong>全國執行機關資源回收總量為 6,842,897 公噸；其中清潔隊收運約 696,132 公噸（約占 10%），列冊資收個體戶年回收量達 647,270 公噸（約占 9%），兩者規模相當。而環境部「資收關懷計畫」實際收購量，約相當於列冊資收個體戶總回收量的 2.0%。
+            </li>
+            <li>
+              <strong>《2024 臺灣拾荒者調查報告》（有效樣本 302 位）：</strong>受訪者女性占 70%、平均年齡 69.2 歲（65 歲以上占 69.5%）；48.3% 每月回收收入低於 3,000 元；81.5% 原本不知道資收關懷計畫，聽完說明後仍有 60.5% 不想參加。工作常見困難包含回收價格太低（75.7%）、高溫暴雨（56.7%）、工傷（48.7%）、鄰里不友善（42.0%）、交通意外（36.3%）、無處堆放（34.3%）、曾收勸導單（31.3%）及環保局罰款（14.0%，罰鍰 1,200–6,000 元）。對於支持方案，贊同率依序為清洗細分類增價（57.6%）、設置社區暫存空間（51.3%）及社區代收回收（49.7%）。
+            </li>
+            <li>
+              <strong>環境部「資收關懷計畫」保價收購單價（元／公斤）：</strong>紙容器 18 元、發泡 PS 容器 16 元、其他塑膠容器 12 元、鐵罐 7 元、單色玻璃容器 7 元、雜色玻璃容器 6 元、鋁罐 6 元、生質塑膠容器 5 元（每人每月補助上限 5,000 元；一般廢紙箱與報紙未列入高價補貼清單）。
+            </li>
+            <li>
+              <strong>第 2 關一般回收站示範單價說明：</strong>街頭回收站的收購牌價會隨地區與國際原物料行情波動。本教案以彰化地區回收站公開牌價及鋁罐常見市場區間作為基準；其中「尚未整理時的扣價」及「透明玻璃一般站估價（暫以 0.3 元估算）」是為了幫助學生體會整理前後差異而設的課堂示範值，老師亦可引導學生查詢學校附近回收站的最新公告價來互相對照。
+            </li>
+          </ul>
+        </section>
+
+        <!-- 五、第 3 關 AI 教學理念 -->
+        <section class="space-y-2 border-t border-[#EAE4D5] pt-5">
+          <h4 class="text-lg font-black text-leaf-700">五、第 3 關 AI 辨識活動的設計理念</h4>
+          <p>
+            本關透過模擬鏡頭呈現影像辨識常見的限制——例如紙餐盒內層的透明塑膠膜、反光變形的寶特瓶、紙箱油漬與淋濕發霉的報紙——幫助學生理解<strong>「AI 是協助工具，而非用來取代人」</strong>。老師可借此引導學生看見資收個體戶憑雙手觸摸與生活經驗細分類的專業，同時思考如何透過前端妥善分類，減少整理時的割傷風險。本活動不拍攝學生或他人臉部影像，也不會編造虛構的 AI 準確率數據。
+          </p>
+        </section>
+
+        <!-- 六、紙本大字小卡設計與列印建議 -->
+        <section class="space-y-2 border-t border-[#EAE4D5] pt-5">
+          <h4 class="text-lg font-black text-leaf-700">六、第 4 關紙本大字小卡的設計與列印建議</h4>
+          <p>
+            考量多數資收個體戶屬於高齡長輩，不一定習慣使用手機上網查詢回收補助辦法，第 4 關特別設計成<strong>免上網、可直接拿在手上閱讀的對折小卡</strong>。列印版面已預設為 A4 橫式雙面列印（對折後成四頁），採用約 16 pt 大字級、1.5 倍寬鬆行距、四邊 15 mm 留白與高對比色彩，並搭配 ○／× 圖示輔助辨識。若要在班級或社區實際發送，建議使用<strong>不反光的霧面紙張</strong>印製，讓長輩在戶外陽光下也能看得輕鬆清楚。
+          </p>
+        </section>
+
+        <!-- 七、隱私與倫理提醒 -->
+        <section class="space-y-2 border-t border-[#EAE4D5] pt-5">
+          <h4 class="text-lg font-black text-leaf-700">七、資料隱私與社區互動倫理</h4>
+          <p>
+            本教案絕不蒐集、也不在地圖或資料庫中標註任何個別資收個體戶的姓名、住址或回收物暫存地點，以避免相關資訊遭誤用而造成困擾。若老師後續規劃社區走讀或發送小卡，也請提醒學生尊重對方意願，未經同意不隨意拍攝近照或公開個人資訊。
+          </p>
+        </section>
+      </div>
+
+      <button type="button" onclick="closeModal('modal-teacher')" class="w-full min-h-[52px] py-3 rounded-xl bg-leaf-600 hover:bg-leaf-700 text-white text-base font-bold transition">
+        關閉說明
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. 清除確認彈窗 -->
+  <div id="modal-clear" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title" onclick="handleBackdropClick(event, 'modal-clear')" class="no-print hidden fixed inset-0 z-50 bg-ink/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#E2DAC8] fade-in space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="clear-modal-title" class="text-xl font-black text-ink">要清除紀錄重新開始嗎？</h3>
+        <button type="button" onclick="closeModal('modal-clear')" class="w-10 h-10 rounded-full hover:bg-sand text-ink font-bold text-lg flex items-center justify-center" aria-label="關閉視窗">✕</button>
+      </div>
+      <p class="text-base text-subink leading-relaxed">車車上的東西、考 AI 的紀錄和寫好的小卡文字都會回到一開始喔！</p>
+      <div class="flex gap-3">
+        <button type="button" onclick="closeModal('modal-clear')" class="flex-1 min-h-[48px] rounded-xl bg-sand hover:bg-[#EAE3D2] text-ink text-base font-bold border border-[#E2DAC8] transition">
+          先不要
+        </button>
+        <button type="button" onclick="resetAll()" class="flex-1 min-h-[48px] rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-base font-bold transition">
+          重新開始
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示氣泡 -->
+  <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 bg-ink text-white text-sm sm:text-base font-bold px-5 py-3 rounded-xl shadow-xl max-w-[90vw] text-center"></div>
+
+  <!-- =========================================================
+       核心互動腳本（純前端、零後端、安全跳脫、防呆完善）
+       ========================================================= -->
+  <script>
+    // ---------- 1. 靜態資料區 ----------
+
+    // 第 1 關：6 張友善稱呼卡（修正「政策與法規常見名稱」語境，全面使用「臺灣」）
+    const FRIENDLY_NAMES = [
+      {
+        term: '回收阿姨／阿伯',
+        place: '巷弄裡親切的招呼',
+        desc: '在自家巷口或學校附近遇見時，主動說聲「阿姨早」或「阿伯辛苦了」，就是最自然又溫暖的招呼方式。'
+      },
+      {
+        term: '幫忙做回收的人',
+        place: '日常向別人介紹的說法',
+        desc: '跟同學或家人聊到他們時，可以這樣簡單介紹，直接說出他們每天幫忙整理瓶罐和紙箱的工作。'
+      },
+      {
+        term: '資收個體戶',
+        place: '政策與法規常見名稱',
+        desc: '政府機關在宣導資源回收政策或制定相關辦法時，常用這個名稱來稱呼靠自己獨立進行回收工作的勞動者。'
+      },
+      {
+        term: '綠色職人',
+        place: '環保教育常見的稱呼',
+        desc: '「職人」意思是擁有專業技術的人。這樣稱呼是肯定他們懂得分辨各種材質、幫地球減少垃圾的本領。'
+      },
+      {
+        term: '罐子達人（Canners）',
+        place: '美國紐約的稱呼',
+        desc: '在美國紐約，大家用英文 Canners 稱呼收集瓶罐的回收夥伴。當地團隊認為，這份工作是在照顧環境，也在照顧社區。'
+      },
+      {
+        term: '回收職人（Catadores）',
+        place: '巴西的職業名稱',
+        desc: '在巴西，當地語言稱他們為 Catadores，且政府已列為正式職業。大家會組隊合作，並幫手推車裝上反光條保護夜間安全。'
+      }
+    ];
+
+    // 第 2 關：6 樣國小常見回收物（含 2026 行情與政府保價）
+    const RECYCLE_ITEMS = [
+      {
+        id: 'cardboard',
+        name: '紙箱',
+        kg: 5,
+        cleanPrice: 1.9,
+        dirtyPrice: 1.6,
+        bonusPrice: null,
+        tip: '撕膠帶、拆平',
+        note: '一般站約 1.9 元／公斤（政府無加碼）',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11" aria-hidden="true"><path d="M8 16l16-8 16 8v18l-16 8-16-8V16z" fill="#E6C39A" stroke="#7A4F25" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 16l16 8 16-8M24 24v18" stroke="#7A4F25" stroke-width="2.2"/><path d="M16 12l16 8" stroke="#B45309" stroke-width="3"/></svg>`
+      },
+      {
+        id: 'newspaper',
+        name: '報紙',
+        kg: 3,
+        cleanPrice: 6.0,
+        dirtyPrice: 1.6,
+        bonusPrice: null,
+        tip: '單獨疊好、不淋濕',
+        note: '分開疊約 6 元／公斤（比混在一起高 3 倍多）',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11" aria-hidden="true"><rect x="9" y="8" width="30" height="32" rx="3" fill="#F3F4F6" stroke="#374151" stroke-width="2.4"/><rect x="14" y="14" width="12" height="10" fill="#9CA3AF"/><path d="M29 15h6M29 19h6M14 28h20M14 33h14" stroke="#374151" stroke-width="2.2" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'lunchbox',
+        name: '紙便當盒',
+        kg: 2,
+        cleanPrice: 2.3,
+        dirtyPrice: 0.5,
+        bonusPrice: 18.0,
+        tip: '擦油、沖乾淨疊好',
+        note: '一般站約 2.3 元／政府加碼 18 元',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11" aria-hidden="true"><path d="M8 21h32l-4 15H12L8 21z" fill="#FFF8EB" stroke="#8E4F0A" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 14h24l4 7H8l4-7z" fill="#FCE8C2" stroke="#8E4F0A" stroke-width="2.4" stroke-linejoin="round"/></svg>`
+      },
+      {
+        id: 'alucan',
+        name: '鋁罐',
+        kg: 1.5,
+        cleanPrice: 40.0,
+        dirtyPrice: 36.0,
+        bonusPrice: 6.0,
+        tip: '倒乾水、壓扁',
+        note: '一般站約 40 元／公斤（單價最高）',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11" aria-hidden="true"><rect x="14" y="10" width="20" height="28" rx="4" fill="#E5E7EB" stroke="#374151" stroke-width="2.4"/><ellipse cx="24" cy="11" rx="9" ry="3" fill="#FFFFFF" stroke="#374151" stroke-width="2"/><path d="M14 22h20" stroke="#4B5563" stroke-width="2.5"/></svg>`
+      },
+      {
+        id: 'plastic',
+        name: '塑膠瓶罐',
+        kg: 2.5,
+        cleanPrice: 2.0,
+        dirtyPrice: 0.5,
+        bonusPrice: 12.0,
+        tip: '沖洗、壓扁',
+        note: '一般站約 2 元／政府加碼 12 元',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11" aria-hidden="true"><rect x="19" y="6" width="10" height="5" rx="1" fill="#1D6B4E"/><path d="M18 11h12l4 8v19a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V19l4-8z" fill="#EEF6F1" stroke="#16523C" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 25h20M14 31h20" stroke="#277A5A" stroke-width="1.8"/></svg>`
+      },
+      {
+        id: 'glass',
+        name: '透明玻璃瓶',
+        kg: 4,
+        cleanPrice: 0.3,
+        dirtyPrice: 0.0,
+        bonusPrice: 7.0,
+        tip: '分顏色、小心輕放',
+        note: '一般站常不到 1 元（暫以 0.3 元估）／加碼 7 元',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11" aria-hidden="true"><path d="M20 7h8v7l6 10v15a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V24l6-10V7z" fill="#D4E8DC" stroke="#16523C" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 7h10" stroke="#16523C" stroke-width="3"/></svg>`
+      }
+    ];
+
+    // 第 2 關：5 張巷弄狀況卡（統一以 % 呈現調查數據）
+    const WEATHER_CARDS = [
+      {
+        id: 'rain',
+        title: '突然下大雨了！',
+        desc: '調查發現，約 57% 的回收夥伴遇過大雨或大太陽影響工作。紙箱淋濕後，回收站會算得更便宜，甚至不能收。',
+        effect: '紙箱和報紙在一般回收站的價格暫時 × 0.75。',
+        paperMult: 0.75
+      },
+      {
+        id: 'price_low',
+        title: '回收價突然掉下來',
+        desc: '回收站的價格常常上下跳動。調查中有約 76% 的夥伴說，最煩惱的就是價格太低，搬一樣重卻少賺許多錢。',
+        effect: '一般回收站的價格暫時 × 0.8（政府加碼價不受影響）。',
+        marketMult: 0.8
+      },
+      {
+        id: 'cut',
+        title: '小心！罐口和碎玻璃很利',
+        desc: '調查發現，約 49% 的回收夥伴曾在整理時不小心割傷手。如果我們在家先用厚紙把碎玻璃包好、寫上提醒，他們就能更安全。',
+        effect: '這張不扣錢，已恢復平常天氣，記得保護雙手！'
+      },
+      {
+        id: 'space',
+        title: '東西沒地方暫時放',
+        desc: '調查發現，約 34% 的夥伴沒有地方暫放回收物，約 14% 曾收到 1,200 到 6,000 元的罰款。',
+        effect: '這張不扣錢，已恢復平常天氣，想一想社區可以怎麼幫忙？'
+      },
+      {
+        id: 'smile',
+        title: '遇見點頭微笑的鄰居！',
+        desc: '調查發現，約 42% 的夥伴曾遇過不太友善的眼光。其實一句「謝謝你」或幫忙拆好紙箱，就能讓對方開心一整天！',
+        effect: '這張不扣錢，已恢復平常天氣，好心情 +100 分！'
+      }
+    ];
+
+    // 第 3 關：6 樣代表回收物（2 題 AI 判斷正確＋4 題 AI 判斷錯誤，邏輯單純明確）
+    const AI_ITEMS = [
+      {
+        id: 'c_pet',
+        name: '乾淨寶特瓶',
+        group: '乾淨範例',
+        aiIsCorrect: true,
+        aiClaim: '這是寶特瓶，可以直接放進「塑膠容器類」回收。',
+        bg: 'bg-white',
+        probs: [
+          { label: '塑膠容器（寶特瓶）', val: 92 },
+          { label: '金屬罐', val: 5 },
+          { label: '一般紙類', val: 3 }
+        ],
+        explain: '沒錯！背景乾淨、瓶子也沒壓扁，AI 鏡頭看得很清楚，直接放進塑膠容器類是正確的。',
+        wrongHint: '再仔細看一次喔，這是一個乾淨、形狀完整的寶特瓶，AI 有沒有說對呢？',
+        svg: `<svg viewBox="0 0 80 80" class="w-full h-full" aria-hidden="true"><rect x="33" y="8" width="14" height="7" rx="2" fill="#1D6B4E"/><path d="M31 15h18l7 14v37a5 5 0 0 1-5 5H29a5 5 0 0 1-5-5V29l7-14z" fill="#EEF6F1" stroke="#16523C" stroke-width="3"/><rect x="24" y="37" width="32" height="14" fill="#D4E8DC"/></svg>`
+      },
+      {
+        id: 'c_can',
+        name: '乾淨鋁罐',
+        group: '乾淨範例',
+        aiIsCorrect: true,
+        aiClaim: '這是鋁罐，可以直接放進「金屬類」回收。',
+        bg: 'bg-white',
+        probs: [
+          { label: '金屬罐（鋁罐）', val: 95 },
+          { label: '塑膠容器', val: 3 },
+          { label: '紙容器', val: 2 }
+        ],
+        explain: '沒錯！鋁罐形狀固定、表面乾淨，AI 鏡頭很容易認出來，分類結果正確。',
+        wrongHint: '再看看這張圖，它是一個乾淨完整的鋁罐，AI 分到金屬類對不對呢？',
+        svg: `<svg viewBox="0 0 80 80" class="w-full h-full" aria-hidden="true"><rect x="22" y="12" width="36" height="56" rx="6" fill="#E5E7EB" stroke="#374151" stroke-width="3"/><ellipse cx="40" cy="14" rx="16" ry="5" fill="#FFFFFF" stroke="#374151" stroke-width="2.5"/><path d="M22 36h36" stroke="#4B5563" stroke-width="4"/></svg>`
+      },
+      {
+        id: 'h_film',
+        name: '白白像紙的便當盒',
+        group: '常見難題',
+        aiIsCorrect: false,
+        aiClaim: '這是一般紙盒，可以直接混進「一般紙箱、報紙」一起回收。',
+        bg: 'bg-[#F5EFE6]',
+        probs: [
+          { label: '一般紙類', val: 58 },
+          { label: '紙容器（含塑膠膜）', val: 34 },
+          { label: '塑膠容器', val: 8 }
+        ],
+        explain: '抓到錯誤了！紙便當盒裡面有一層防水的薄塑膠膜，AI 鏡頭看不穿，誤當成一般紙盒。它其實要獨立分成「紙容器類」，不能混進一般紙類。',
+        wrongHint: '仔細看看圖片裡面的虛線提示！便當盒裡面藏了一層塑膠膜，可以混進一般紙箱和報紙嗎？',
+        svg: `<svg viewBox="0 0 80 80" class="w-full h-full" aria-hidden="true"><path d="M10 34l18-10h42L52 58H10V34z" fill="#FFFFFF" stroke="#4A5A5E" stroke-width="3"/><path d="M22 38h28l-6 14H18l4-14z" fill="#EEF6F1" stroke="#1D6B4E" stroke-width="2" stroke-dasharray="4 2"/><text x="40" y="73" text-anchor="middle" font-size="10" font-weight="bold" fill="#9E382A">裡面有塑膠膜</text></svg>`
+      },
+      {
+        id: 'h_crush',
+        name: '壓扁反光的透明瓶',
+        group: '常見難題',
+        aiIsCorrect: false,
+        aiClaim: '表面亮亮的，這是鐵鋁罐，請放進「金屬類」回收。',
+        bg: 'bg-pattern-stripe',
+        probs: [
+          { label: '金屬罐', val: 48 },
+          { label: '塑膠容器（寶特瓶）', val: 38 },
+          { label: '一般紙類', val: 14 }
+        ],
+        explain: '抓到錯誤了！透明寶特瓶壓扁後在亮光和雜亂背景下會反光，AI 鏡頭很容易看錯，把它當成金屬罐。其實它是塑膠瓶。',
+        wrongHint: '再看一次物品名稱和圖案！它原本是透明塑膠瓶，AI 卻說它是金屬罐，這樣對嗎？',
+        svg: `<svg viewBox="0 0 80 80" class="w-full h-full" aria-hidden="true"><path d="M20 26l14-12 24 14-8 22 6 12-26 6-14-16 4-26z" fill="#FFFFFF" fill-opacity="0.85" stroke="#1E292B" stroke-width="3"/><path d="M28 24l18 28M44 18L26 48" stroke="#64748B" stroke-width="3"/></svg>`
+      },
+      {
+        id: 'h_oil',
+        name: '貼膠帶又沾油的紙箱',
+        group: '常見難題',
+        aiIsCorrect: false,
+        aiClaim: '這是紙箱，不用整理就能直接放進「一般紙類」拿去賣。',
+        bg: 'bg-[#EFE8DC]',
+        probs: [
+          { label: '一般紙類', val: 72 },
+          { label: '紙容器', val: 18 },
+          { label: '金屬罐', val: 10 }
+        ],
+        explain: '抓到錯誤了！AI 只認出紙箱形狀，沒注意到膠帶和油漬。膠帶沒撕會影響再製，沾滿油的紙箱回收站更常拒收，不能直接當乾淨紙類回收。',
+        wrongHint: '看看紙箱上面的膠帶和油漬！完全不整理、沾滿油也能直接當乾淨紙箱賣嗎？',
+        svg: `<svg viewBox="0 0 80 80" class="w-full h-full" aria-hidden="true"><rect x="12" y="18" width="56" height="44" rx="4" fill="#D9B991" stroke="#7A4F25" stroke-width="3"/><path d="M12 36h56" stroke="#B45309" stroke-width="9" opacity="0.85"/><circle cx="52" cy="50" r="8" fill="#8E4F0A" opacity="0.55"/><text x="40" y="75" text-anchor="middle" font-size="10" font-weight="bold" fill="#9E382A">膠帶＋油漬</text></svg>`
+      },
+      {
+        id: 'h_wet',
+        name: '淋濕發霉的報紙',
+        group: '常見難題',
+        aiIsCorrect: false,
+        aiClaim: '這是報紙，直接捆起來就能照「高價報紙」賣給回收站。',
+        bg: 'bg-[#DCD8D2]',
+        probs: [
+          { label: '一般紙類（報紙）', val: 64 },
+          { label: '塑膠容器', val: 20 },
+          { label: '金屬罐', val: 16 }
+        ],
+        explain: '抓到錯誤了！AI 鏡頭摸不到濕答答的觸感，也聞不到霉味。淋濕的報紙要先晾乾，如果已經發霉就無法回收了。',
+        wrongHint: '想想看，淋濕又發霉的報紙，回收站會願意直接照高價收購嗎？',
+        svg: `<svg viewBox="0 0 80 80" class="w-full h-full" aria-hidden="true"><rect x="16" y="14" width="48" height="50" rx="3" fill="#9CA3AF" stroke="#374151" stroke-width="3"/><path d="M24 26h32M24 34h26M24 42h30" stroke="#4B5563" stroke-width="2.5"/><path d="M46 44c0 8 10 8 10 0 0-5-5-11-5-11s-5 6-5 11z" fill="#64748B" stroke="#1E292B" stroke-width="2"/></svg>`
+      }
+    ];
+
+    // 第 4 關：6 個可選小提醒（預設不預選，讓學生自己決定）
+    const REMINDER_OPTIONS = [
+      { id: 'r_tape', text: '紙箱先撕膠帶、拆平再綁好。' },
+      { id: 'r_box', text: '紙便當盒要沖一下，別混進紙類。' },
+      { id: 'r_news', text: '報紙跟紙箱分開疊，賣價會更高。' },
+      { id: 'r_can', text: '瓶罐把水倒乾壓扁，好搬又省力。' },
+      { id: 'r_glass', text: '玻璃分顏色，碎掉要包好寫提醒。' },
+      { id: 'r_hi', text: '不清楚補貼辦法，直接打 0800-085717。' }
+    ];
+
+    // ---------- 2. 狀態管理與輔助函式 ----------
+    const STORE_KEY = 'green_artisan_kids_v5';
+    const DEFAULT_THANKS = '謝謝您讓巷弄變乾淨，辛苦了！';
+
+    function createDefaultState() {
+      return {
+        tab: 'step1',
+        done: {},
+        guessValue: 3,
+        guessRevealed: false,
+        selectedNameIdx: null,
+        vehicle: 'north',      // north (25kg) | cs (40kg)
+        sellMode: 'market',    // market | bonus
+        cart: [],              // [{ id, clean }]
+        weather: null,         // 目前生效中的價格或下雨影響
+        drawnWeather: null,    // 最近抽到的突發狀況卡（顯示在抽卡按鈕下方）
+        weatherIdx: 0,
+        aiSampleId: 'c_pet',
+        aiScanned: false,
+        aiCheckedIds: [],
+        reflect1: '',
+        reflect2: '',
+        pickedReminders: [],   // 預設空白，由小朋友親自挑選 1～3 個
+        thanks: DEFAULT_THANKS,
+        cardPreviewTab: 'out'  // out | in
+      };
+    }
+
+    let state = createDefaultState();
+    let aiScanTimer = null;
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...createDefaultState(), ...parsed };
+        }
+      } catch (e) {
+        state = createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateBadges();
+    }
+
+    // 同步更新頂部完成關數、第 2 關「分類小高手」徽章與四關通關稱號
+    function updateBadges() {
+      const count = Object.keys(state.done).filter(k => state.done[k]).length;
+      const badge = document.getElementById('star-count');
+      if (badge) {
+        badge.textContent = count === 4 ? '★ 已獲「分類高手」稱號（4/4）' : `已完成 ${count} / 4 關`;
+      }
+
+      const step2Badge = document.getElementById('step2-badge-banner');
+      if (step2Badge) {
+        if (state.done.step2) step2Badge.classList.remove('hidden');
+        else step2Badge.classList.add('hidden');
+      }
+
+      const allClear = document.getElementById('all-clear-banner');
+      if (allClear) {
+        if (count === 4) allClear.classList.remove('hidden');
+        else allClear.classList.add('hidden');
+      }
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+
+    function fmtMoney(num) {
+      const rounded = Math.round((Number(num) || 0) * 10) / 10;
+      return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+    }
+
+    // ---------- 3. 關卡頁籤切換（統一單主色） ----------
+    function goTab(tabId) {
+      cancelAiScan();
+      state.tab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('panel-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'nav-btn min-h-[48px] px-1 sm:px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 bg-leaf-600 text-white'
+          : 'nav-btn min-h-[48px] px-1 sm:px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 bg-white text-ink border border-[#DCD4C0] hover:border-leaf-600';
+      });
+
+      if (tabId === 'step4') {
+        renderCardPreview();
+        updateStep4ConfirmUI();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveState();
+    }
+
+    // ---------- 4. 第 1 關互動 ----------
+    function onGuessChange(v) {
+      state.guessValue = Number(v);
+      document.getElementById('guess-val').textContent = `${state.guessValue} 袋（${state.guessValue}%）`;
+      saveState();
+    }
+
+    function updateGuessReplyText() {
+      const g = Number(state.guessValue);
+      const reply = document.getElementById('guess-reply');
+      if (Math.abs(g - 9) <= 2) {
+        reply.textContent = '猜得很接近！真的大約是每 100 袋裡的 9 袋（約 9%）。';
+      } else if (g < 9) {
+        reply.textContent = '比你想的還多喔！其實大約有 9 袋（約 9%）是他們整理的。';
+      } else {
+        reply.textContent = '光是「有登記」的人就整理了約 9 袋（約 9%），還沒算進沒登記的人呢！';
+      }
+    }
+
+    function revealGuess() {
+      state.guessRevealed = true;
+      state.done.step1 = true;
+      updateGuessReplyText();
+      document.getElementById('guess-reveal').classList.remove('hidden');
+      saveState();
+    }
+
+    function renderFriendlyNames() {
+      document.getElementById('name-buttons').innerHTML = FRIENDLY_NAMES.map((item, idx) => {
+        const selected = state.selectedNameIdx === idx;
+        return `
+          <button type="button" onclick="showNameStory(${idx})" aria-pressed="${selected}" class="min-h-[72px] p-4 rounded-2xl border-2 text-left transition active:scale-[0.99] ${selected ? 'border-leaf-600 bg-leaf-50' : 'border-[#E2DAC8] bg-sand/50 hover:bg-white hover:border-leaf-600'}">
+            <div class="text-lg font-black text-ink">${esc(item.term)}</div>
+            <div class="text-sm font-bold text-subink mt-0.5">${esc(item.place)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function showNameStory(idx) {
+      state.selectedNameIdx = idx;
+      state.done.step1 = true;
+      renderFriendlyNames();
+      const item = FRIENDLY_NAMES[idx];
+      const box = document.getElementById('name-detail');
+      box.className = 'fade-in bg-leaf-50 border-2 border-leaf-600 rounded-2xl p-5 text-base text-ink leading-relaxed';
+      box.innerHTML = `<strong class="text-lg text-leaf-700">${esc(item.term)}（${esc(item.place)}）</strong><br/>${esc(item.desc)}`;
+      saveState();
+    }
+
+    // ---------- 5. 第 2 關互動 ----------
+    function setVehicle(v) {
+      state.vehicle = v;
+      const bn = document.getElementById('btn-north');
+      const bc = document.getElementById('btn-cs');
+      if (v === 'north') {
+        bn.className = 'min-h-[82px] p-3 rounded-xl border-2 border-leaf-600 bg-leaf-50 text-left transition';
+        bc.className = 'min-h-[82px] p-3 rounded-xl border border-[#DCD4C0] bg-white text-left transition hover:border-leaf-600';
+      } else {
+        bc.className = 'min-h-[82px] p-3 rounded-xl border-2 border-leaf-600 bg-leaf-50 text-left transition';
+        bn.className = 'min-h-[82px] p-3 rounded-xl border border-[#DCD4C0] bg-white text-left transition hover:border-leaf-600';
+      }
+      renderCart();
+      saveState();
+    }
+
+    function setSellMode(m) {
+      state.sellMode = m;
+      const bm = document.getElementById('btn-market');
+      const bb = document.getElementById('btn-bonus');
+      const hint = document.getElementById('bonus-hint');
+      if (m === 'market') {
+        bm.className = 'min-h-[82px] p-3 rounded-xl border-2 border-leaf-600 bg-leaf-50 text-left transition';
+        bb.className = 'min-h-[82px] p-3 rounded-xl border border-[#DCD4C0] bg-white text-left transition hover:border-leaf-600';
+        hint.classList.add('hidden');
+      } else {
+        bb.className = 'min-h-[82px] p-3 rounded-xl border-2 border-leaf-600 bg-leaf-50 text-left transition';
+        bm.className = 'min-h-[82px] p-3 rounded-xl border border-[#DCD4C0] bg-white text-left transition hover:border-leaf-600';
+        hint.classList.remove('hidden');
+      }
+      renderCart();
+      saveState();
+    }
+
+    function renderItemPool() {
+      const counts = {};
+      state.cart.forEach(e => {
+        counts[e.id] = (counts[e.id] || 0) + 1;
+      });
+
+      document.getElementById('item-grid').innerHTML = RECYCLE_ITEMS.map(item => {
+        const qty = counts[item.id] || 0;
+        const controlHtml = qty === 0
+          ? `<button type="button" onclick="addItem('${item.id}')" class="w-full min-h-[46px] px-4 py-2 rounded-xl bg-white hover:bg-leaf-600 hover:text-white text-leaf-700 border-2 border-leaf-600 text-base font-bold transition active:scale-[0.98]">
+               ＋ 放上車
+             </button>`
+          : `<div class="flex items-center justify-between gap-2 bg-white rounded-xl p-1 border-2 border-leaf-600">
+               <button type="button" onclick="removeOneItem('${item.id}')" class="w-11 h-11 rounded-lg bg-sand hover:bg-coral-50 text-ink hover:text-coral-600 text-xl font-black flex items-center justify-center transition active:scale-[0.96]" aria-label="減少 1 份${esc(item.name)}">－</button>
+               <span class="text-base font-black text-leaf-700 px-1" aria-live="polite">已放 ${qty} 份</span>
+               <button type="button" onclick="addItem('${item.id}')" class="w-11 h-11 rounded-lg bg-leaf-600 hover:bg-leaf-700 text-white text-xl font-black flex items-center justify-center transition active:scale-[0.96]" aria-label="增加 1 份${esc(item.name)}">＋</button>
+             </div>`;
+
+        return `
+          <div class="p-4 rounded-2xl border-2 transition flex flex-col justify-between gap-3 ${qty > 0 ? 'border-leaf-600 bg-leaf-50/60' : 'border-[#E2DAC8] bg-sand/50'}">
+            <div class="flex items-center gap-3.5">
+              <div class="shrink-0 bg-white rounded-xl p-2 border border-[#E2DAC8]">${item.svg}</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-base sm:text-lg font-black text-ink">${esc(item.name)} <span class="text-sm font-bold text-subink">(${item.kg}kg)</span></div>
+                <div class="text-sm text-subink mt-0.5 leading-snug">${esc(item.note)}</div>
+              </div>
+            </div>
+            ${controlHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getMaxKg() {
+      return state.vehicle === 'north' ? 25 : 40;
+    }
+
+    function calcItemPrice(item, clean, mode) {
+      let marketUnit = clean ? item.cleanPrice : item.dirtyPrice;
+      const isPaper = item.id === 'cardboard' || item.id === 'newspaper';
+      if (state.weather && state.weather.marketMult) marketUnit *= state.weather.marketMult;
+      if (state.weather && state.weather.paperMult && isPaper) marketUnit *= state.weather.paperMult;
+
+      if (mode === 'bonus' && item.bonusPrice !== null) {
+        const bonusUnit = clean ? Math.max(item.bonusPrice, marketUnit) : marketUnit;
+        return {
+          total: bonusUnit * item.kg,
+          marketBetter: clean && marketUnit > item.bonusPrice
+        };
+      }
+      return {
+        total: marketUnit * item.kg,
+        marketBetter: false
+      };
+    }
+
+    function addItem(id) {
+      const item = RECYCLE_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      const nowKg = state.cart.reduce((s, e) => s + (RECYCLE_ITEMS.find(x => x.id === e.id)?.kg || 0), 0);
+      if (nowKg + item.kg > getMaxKg()) {
+        toast(`車子滿囉！最多載 ${getMaxKg()} 公斤，可以換「機車」或先拿掉幾樣。`);
+        return;
+      }
+      state.cart.push({ id, clean: false });
+      renderItemPool();
+      renderCart();
+      saveState();
+      toast(`已放上 1 份「${item.name}」！記得在右邊幫它整理好。`);
+    }
+
+    // 從左側選物卡按「－」移除 1 份（優先移除還沒整理的，避免誤刪已整理好的項目）
+    function removeOneItem(id) {
+      let targetIdx = -1;
+      for (let i = state.cart.length - 1; i >= 0; i--) {
+        if (state.cart[i].id === id && !state.cart[i].clean) {
+          targetIdx = i;
+          break;
+        }
+      }
+      if (targetIdx === -1) {
+        for (let i = state.cart.length - 1; i >= 0; i--) {
+          if (state.cart[i].id === id) {
+            targetIdx = i;
+            break;
+          }
+        }
+      }
+      if (targetIdx === -1) return;
+      const item = RECYCLE_ITEMS.find(x => x.id === id);
+      state.cart.splice(targetIdx, 1);
+      renderItemPool();
+      renderCart();
+      saveState();
+      if (item) toast(`已移出 1 份「${item.name}」。`);
+    }
+
+    function toggleClean(idx) {
+      if (!state.cart[idx]) return;
+      state.cart[idx].clean = !state.cart[idx].clean;
+      renderCart();
+      saveState();
+    }
+
+    function removeItem(idx) {
+      state.cart.splice(idx, 1);
+      renderItemPool();
+      renderCart();
+      saveState();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      state.weather = null;
+      state.drawnWeather = null;
+      renderItemPool();
+      renderDrawnWeather();
+      renderCart();
+      saveState();
+      toast('車車已經清空囉！');
+    }
+
+    function clearWeather() {
+      state.weather = null;
+      renderDrawnWeather();
+      renderCart();
+      saveState();
+      toast('已經恢復平常天氣與行情。');
+    }
+
+    // 將抽到的突發狀況卡直接清楚列在按鈕下方
+    function renderDrawnWeather() {
+      const box = document.getElementById('drawn-weather-box');
+      if (!box) return;
+      if (!state.drawnWeather) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      const card = state.drawnWeather;
+      const isPriceEffectActive = Boolean(state.weather && state.weather.id === card.id);
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="text-sm font-black text-leaf-700">你抽到的突發狀況</div>
+            <div class="text-lg font-black text-ink mt-0.5">${esc(card.title)}</div>
+          </div>
+          <button type="button" onclick="dismissDrawnWeather()" class="min-h-[40px] px-3 py-1 rounded-xl text-sm font-bold text-subink hover:bg-sand transition">
+            收合
+          </button>
+        </div>
+        <p class="text-base text-ink leading-relaxed">${esc(card.desc)}</p>
+        <div class="rounded-xl bg-leaf-50 border border-leaf-100 p-3 text-sm sm:text-base font-bold text-leaf-700 flex flex-wrap items-center justify-between gap-2">
+          <span>${isPriceEffectActive ? '目前影響：' + esc(card.effect) : (card.marketMult || card.paperMult ? '已恢復平常天氣與行情。' : esc(card.effect))}</span>
+          ${isPriceEffectActive ? `<button type="button" onclick="clearWeather()" class="underline font-black text-ink hover:text-leaf-700">恢復平常天氣與行情</button>` : ''}
+        </div>
+      `;
+    }
+
+    function dismissDrawnWeather() {
+      state.drawnWeather = null;
+      renderDrawnWeather();
+      saveState();
+    }
+
+    function renderCart() {
+      const maxKg = getMaxKg();
+      let kg = 0, marketSum = 0, bonusSum = 0;
+
+      state.cart.forEach(e => {
+        const item = RECYCLE_ITEMS.find(x => x.id === e.id);
+        if (!item) return;
+        kg += item.kg;
+        marketSum += calcItemPrice(item, e.clean, 'market').total;
+        bonusSum += calcItemPrice(item, e.clean, 'bonus').total;
+      });
+
+      const cappedBonus = Math.min(5000, bonusSum);
+      const isOverweight = kg > maxKg;
+
+      document.getElementById('cart-vehicle-name').textContent = state.vehicle === 'north' ? '手推車重量' : '機車重量';
+      document.getElementById('cart-weight').textContent = `${fmtMoney(kg)} / ${maxKg} 公斤`;
+      document.getElementById('cart-weight').className = isOverweight ? 'text-coral-600 font-black' : 'text-leaf-700 font-bold';
+
+      const pct = Math.min(100, (kg / maxKg) * 100);
+      const bar = document.getElementById('cart-weight-bar');
+      bar.style.width = `${pct}%`;
+      bar.className = `h-full rounded-lg transition-all duration-300 ${isOverweight || pct >= 90 ? 'bg-coral-500' : 'bg-leaf-600'}`;
+
+      const owBanner = document.getElementById('overweight-banner');
+      if (isOverweight) owBanner.classList.remove('hidden');
+      else owBanner.classList.add('hidden');
+
+      const banner = document.getElementById('weather-banner');
+      if (state.weather && (state.weather.marketMult || state.weather.paperMult)) {
+        banner.classList.remove('hidden');
+        document.getElementById('weather-banner-text').textContent = `目前狀況：${state.weather.title}（${state.weather.effect}）`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const list = document.getElementById('cart-list');
+      if (state.cart.length === 0) {
+        list.innerHTML = `<div class="rounded-2xl border-2 border-dashed border-[#DFD8C5] bg-sand/50 p-6 text-center text-base text-subink leading-relaxed">車車還是空的！<br/>點左邊的回收物放上來試試看。</div>`;
+      } else {
+        list.innerHTML = state.cart.map((e, i) => {
+          const item = RECYCLE_ITEMS.find(x => x.id === e.id);
+          if (!item) return '';
+          const res = calcItemPrice(item, e.clean, state.sellMode);
+          const cleanRes = calcItemPrice(item, true, state.sellMode);
+          const dirtyRes = calcItemPrice(item, false, state.sellMode);
+          const diff = Math.max(0, cleanRes.total - dirtyRes.total);
+
+          return `
+            <div class="rounded-2xl border border-[#E2DAC8] bg-sand/50 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-base font-black text-ink">${esc(item.name)} <span class="text-sm font-bold text-subink">${item.kg}kg</span></div>
+                <div class="flex items-center gap-2">
+                  <span class="text-lg font-black ${e.clean ? 'text-leaf-700' : 'text-subink'}">${fmtMoney(res.total)} 元</span>
+                  <button type="button" onclick="removeItem(${i})" class="w-10 h-10 rounded-full hover:bg-white text-subink hover:text-coral-600 font-bold text-base flex items-center justify-center" aria-label="拿掉${esc(item.name)}">✕</button>
+                </div>
+              </div>
+              ${res.marketBetter ? `<div class="text-sm font-bold text-leaf-700 leading-snug">鋁罐賣一般站（約 40 元）比政府加碼（6 元）高，已自動用較高價計算。</div>` : ''}
+              <button type="button" onclick="toggleClean(${i})" class="w-full min-h-[48px] px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition ${e.clean ? 'bg-leaf-600 hover:bg-leaf-700 text-white' : 'bg-white hover:bg-leaf-50 text-ink border-2 border-ink'}">
+                ${e.clean ? '✓ 已整理好：' + esc(item.tip) : '還沒整理 → 點這裡「' + esc(item.tip) + '」' + (diff > 0 ? '（多 +' + fmtMoney(diff) + ' 元）' : '')}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const shown = state.sellMode === 'bonus' ? cappedBonus : marketSum;
+      document.getElementById('total-label').textContent = state.sellMode === 'bonus' ? '政府加碼後可賣到' : '一般回收站可賣到';
+      document.getElementById('total-money').textContent = `${fmtMoney(shown)} 元`;
+      document.getElementById('compare-line-1').textContent = `一般回收站：${fmtMoney(marketSum)} 元`;
+      document.getElementById('compare-line-2').textContent = `政府加碼算：${fmtMoney(cappedBonus)} 元`;
+    }
+
+    function drawWeatherCard() {
+      const idx = state.weatherIdx % WEATHER_CARDS.length;
+      const card = WEATHER_CARDS[idx];
+      state.weatherIdx = idx + 1;
+      state.drawnWeather = card;
+
+      if (card.marketMult || card.paperMult) state.weather = card;
+      else state.weather = null;
+
+      renderDrawnWeather();
+      renderCart();
+      saveState();
+    }
+
+    function finishStep2() {
+      state.done.step2 = true;
+      saveState();
+      toast('恭喜獲得「分類小高手」徽章！準備前往第 3 關。');
+      goTab('step3');
+    }
+
+    // ---------- 6. 第 3 關：考考 AI（精簡二選一邏輯） ----------
+    function cancelAiScan() {
+      if (aiScanTimer) {
+        clearTimeout(aiScanTimer);
+        aiScanTimer = null;
+      }
+      const beam = document.getElementById('ai-scan-line');
+      const btn = document.getElementById('btn-ai-scan');
+      if (beam) beam.classList.add('hidden');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '步驟 2：讓 AI 鏡頭掃描';
+      }
+    }
+
+    function renderAiGrid() {
+      document.getElementById('ai-sample-grid').innerHTML = AI_ITEMS.map(item => {
+        const active = item.id === state.aiSampleId;
+        const checked = state.aiCheckedIds.includes(item.id);
+        return `
+          <button type="button" onclick="pickAiSample('${item.id}')" class="relative min-h-[104px] p-2.5 rounded-2xl border-2 transition flex flex-col items-center justify-center gap-1 ${active ? 'border-leaf-600 bg-leaf-50' : 'border-[#E2DAC8] bg-white hover:border-leaf-600'}">
+            ${checked ? `<span class="absolute top-1.5 right-2 text-sm font-black text-leaf-700" aria-label="已檢查">✓</span>` : ''}
+            <div class="w-11 h-11 rounded-xl ${item.bg} border border-[#E2DAC8] p-1 flex items-center justify-center">${item.svg}</div>
+            <span class="text-sm font-bold text-ink text-center leading-tight">${esc(item.name)}</span>
+            <span class="text-xs font-medium text-subink">${esc(item.group)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickAiSample(id) {
+      cancelAiScan();
+      state.aiSampleId = id;
+      state.aiScanned = false;
+      renderAiGrid();
+      setAiStage(AI_ITEMS.find(x => x.id === id) || AI_ITEMS[0]);
+      saveState();
+    }
+
+    function resetJudgeButtons() {
+      const rBtn = document.getElementById('ai-btn-right');
+      const wBtn = document.getElementById('ai-btn-wrong');
+      const base = 'min-h-[52px] px-4 py-3 rounded-xl bg-white border-2 border-[#DCD4C0] hover:border-leaf-600 text-base font-bold text-ink transition';
+      if (rBtn) rBtn.className = base;
+      if (wBtn) wBtn.className = base;
+    }
+
+    function setAiStage(item) {
+      if (!item) return;
+      document.getElementById('ai-camera-box').className = `relative rounded-2xl border-2 border-[#E2DAC8] ${item.bg} aspect-[4/3] flex flex-col items-center justify-center p-5 overflow-hidden`;
+      document.getElementById('ai-stage-art').innerHTML = item.svg;
+      document.getElementById('ai-stage-name').textContent = item.name;
+      document.getElementById('ai-claim-box').innerHTML = '請按下左邊的「讓 AI 鏡頭掃描」，看看它認為這是什麼回收物。';
+      document.getElementById('ai-claim-box').className = 'text-base text-subink leading-relaxed';
+      document.getElementById('ai-bars').classList.add('hidden');
+      document.getElementById('ai-bars').innerHTML = '';
+      document.getElementById('ai-check-box').classList.add('hidden');
+      document.getElementById('ai-check-feedback').classList.add('hidden');
+      resetJudgeButtons();
+    }
+
+    function runAiGuess() {
+      cancelAiScan();
+      const item = AI_ITEMS.find(x => x.id === state.aiSampleId);
+      if (!item) return;
+
+      const beam = document.getElementById('ai-scan-line');
+      const btn = document.getElementById('btn-ai-scan');
+      beam.classList.remove('hidden');
+      btn.disabled = true;
+      btn.textContent = '鏡頭掃描中...';
+
+      aiScanTimer = setTimeout(() => {
+        aiScanTimer = null;
+        beam.classList.add('hidden');
+        btn.disabled = false;
+        btn.textContent = '再掃描一次';
+        state.aiScanned = true;
+
+        const claimBox = document.getElementById('ai-claim-box');
+        claimBox.className = 'text-base sm:text-lg font-black text-ink leading-relaxed';
+        claimBox.textContent = `AI 說：「${item.aiClaim}」`;
+
+        const bars = document.getElementById('ai-bars');
+        bars.classList.remove('hidden');
+        bars.innerHTML = item.probs.map((p, idx) => `
+          <div class="space-y-1">
+            <div class="flex justify-between text-sm sm:text-base font-bold">
+              <span class="text-ink">${esc(p.label)}</span>
+              <span class="${idx === 0 ? 'text-leaf-700' : 'text-subink'}">${p.val}%</span>
+            </div>
+            <div class="w-full h-3.5 bg-white rounded-lg overflow-hidden border border-[#DCD4C0]">
+              <div class="h-full rounded-lg transition-all duration-500 ${idx === 0 ? 'bg-leaf-600' : 'bg-[#CBD5E1]'}" style="width: ${p.val}%"></div>
+            </div>
+          </div>
+        `).join('');
+
+        resetJudgeButtons();
+        document.getElementById('ai-check-box').classList.remove('hidden');
+        document.getElementById('ai-check-feedback').classList.add('hidden');
+      }, 600);
+    }
+
+    function judgeAi(userSaysAiRight) {
+      const item = AI_ITEMS.find(x => x.id === state.aiSampleId);
+      if (!item) return;
+      resetJudgeButtons();
+
+      const chosenBtn = document.getElementById(userSaysAiRight ? 'ai-btn-right' : 'ai-btn-wrong');
+      const fb = document.getElementById('ai-check-feedback');
+      fb.classList.remove('hidden');
+
+      const studentCorrect = userSaysAiRight === item.aiIsCorrect;
+      if (studentCorrect) {
+        if (chosenBtn) {
+          chosenBtn.className = 'min-h-[52px] px-4 py-3 rounded-xl bg-leaf-50 border-2 border-leaf-600 text-base font-black text-leaf-700 transition';
+        }
+        if (!state.aiCheckedIds.includes(item.id)) {
+          state.aiCheckedIds.push(item.id);
+          state.done.step3 = true;
+          renderAiGrid();
+          saveState();
+        }
+
+        const nextItem = AI_ITEMS.find(x => !state.aiCheckedIds.includes(x.id));
+        const nextHtml = nextItem
+          ? `<button type="button" onclick="pickAiSample('${nextItem.id}')" class="min-h-[46px] px-5 py-2 rounded-xl bg-leaf-600 hover:bg-leaf-700 text-white text-base font-bold transition">測下一樣：${esc(nextItem.name)} →</button>`
+          : `<div class="text-sm sm:text-base font-bold text-leaf-700">6 樣回收物都檢查完囉！可以往下看總結，或前往第 4 關。</div>`;
+
+        fb.className = 'rounded-xl p-4 bg-leaf-50 border border-leaf-100 text-base font-bold text-ink leading-relaxed space-y-3';
+        fb.innerHTML = `<div>${esc(item.explain)}</div><div>${nextHtml}</div>`;
+      } else {
+        if (chosenBtn) {
+          chosenBtn.className = 'min-h-[52px] px-4 py-3 rounded-xl bg-coral-50 border-2 border-coral-500 text-base font-black text-coral-600 transition';
+        }
+        fb.className = 'rounded-xl p-4 bg-sand border border-[#CFC7B4] text-base font-bold text-ink leading-relaxed';
+        fb.textContent = item.wrongHint;
+      }
+    }
+
+    // ---------- 7. 第 4 關：反思、小卡預覽與列印 ----------
+    function renderReminderChips() {
+      document.getElementById('rem-count').textContent = `已選 ${state.pickedReminders.length} / 3`;
+      document.getElementById('reminder-chips').innerHTML = REMINDER_OPTIONS.map(r => {
+        const picked = state.pickedReminders.includes(r.id);
+        return `
+          <button type="button" onclick="toggleReminder('${r.id}')" aria-pressed="${picked}" class="min-h-[52px] p-3.5 rounded-xl text-left text-sm sm:text-base font-bold border-2 transition leading-snug ${picked ? 'bg-leaf-600 text-white border-leaf-600' : 'bg-white text-ink border-[#D4E8DC] hover:border-leaf-600'}">
+            ${picked ? '✓ ' : '+ '}${esc(r.text)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleReminder(id) {
+      if (state.pickedReminders.includes(id)) {
+        state.pickedReminders = state.pickedReminders.filter(x => x !== id);
+      } else {
+        if (state.pickedReminders.length >= 3) {
+          toast('最多選 3 個喔！先點掉一個再換。');
+          return;
+        }
+        state.pickedReminders.push(id);
+      }
+      renderReminderChips();
+      renderCardPreview();
+      saveState();
+    }
+
+    function saveReflect() {
+      state.reflect1 = document.getElementById('reflect-1').value;
+      state.reflect2 = document.getElementById('reflect-2').value;
+      saveState();
+    }
+
+    function updateThanks(v) {
+      document.getElementById('thanks-count').textContent = `${v.length} / 36 字`;
+      state.thanks = v.trim() || DEFAULT_THANKS;
+      renderCardPreview();
+      saveState();
+    }
+
+    // 確認第 4 關完成：檢查是否已挑 1～3 個提醒，並更新完成狀態與回饋
+    function ensureRemindersPicked(actionText) {
+      if (state.pickedReminders.length === 0) {
+        toast(`請先在上面挑 1～3 個小提醒放進小卡封底，再${actionText}喔！`);
+        const sec = document.getElementById('reminder-section');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
+      return true;
+    }
+
+    function confirmStep4() {
+      if (!ensureRemindersPicked('按完成')) return;
+      state.done.step4 = true;
+      saveState();
+      updateStep4ConfirmUI();
+
+      const count = Object.keys(state.done).filter(k => state.done[k]).length;
+      if (count === 4) {
+        toast('太棒了！四個關卡全部完成，恭喜獲得「巷弄裡的分類高手」稱號！');
+        const clearEl = document.getElementById('all-clear-banner');
+        if (clearEl) clearEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        toast('太棒了！你的大字小卡已經完成，現在可以存成圖片或分享給家人喔！');
+      }
+    }
+
+    function updateStep4ConfirmUI() {
+      const btn = document.getElementById('btn-confirm-step4');
+      const title = document.getElementById('step4-confirm-title');
+      const desc = document.getElementById('step4-confirm-desc');
+      if (!btn || !title || !desc) return;
+
+      if (state.done.step4) {
+        const count = Object.keys(state.done).filter(k => state.done[k]).length;
+        title.textContent = '✓ 你已經完成第 4 關囉！';
+        desc.textContent = count === 4
+          ? '四個關卡都過關了！你可以隨時修改上面的提醒，或用下面的按鈕保存與分享。'
+          : '大字小卡已經定案囉！如果還有還沒玩的關卡，也可以點上面頁籤回去收集全部稱號。';
+        btn.textContent = '✓ 已完成小卡（可再按更新）';
+        btn.className = 'min-h-[54px] px-6 py-3 rounded-xl bg-white hover:bg-leaf-100 text-leaf-700 border-2 border-leaf-600 text-base font-black transition shrink-0 active:scale-[0.98]';
+      } else {
+        title.textContent = '都選好了嗎？確認你的小卡吧！';
+        desc.textContent = '只要上面有挑好 1～3 個提醒，按下右邊按鈕就能完成第 4 關。';
+        btn.textContent = '✓ 我做好我的小卡了！';
+        btn.className = 'min-h-[54px] px-7 py-3 rounded-xl bg-leaf-600 hover:bg-leaf-700 text-white text-base sm:text-lg font-black transition shrink-0 active:scale-[0.98]';
+      }
+    }
+
+    // 切換第 4 關大字小卡預覽（卡片外面／卡片裡面）
+    function setCardPreviewTab(tab) {
+      state.cardPreviewTab = tab === 'in' ? 'in' : 'out';
+      const outEl = document.getElementById('card-outside');
+      const inEl = document.getElementById('card-inside');
+      const btnOut = document.getElementById('preview-btn-out');
+      const btnIn = document.getElementById('preview-btn-in');
+      if (!outEl || !inEl || !btnOut || !btnIn) return;
+
+      const isOut = state.cardPreviewTab === 'out';
+      outEl.classList.toggle('hidden', !isOut);
+      inEl.classList.toggle('hidden', isOut);
+
+      btnOut.className = isOut
+        ? 'min-h-[48px] px-3 py-2 rounded-xl text-sm sm:text-base font-bold bg-leaf-600 text-white transition'
+        : 'min-h-[48px] px-3 py-2 rounded-xl text-sm sm:text-base font-bold bg-sand/70 text-ink border border-[#E2DAC8] hover:border-leaf-600 transition';
+      btnIn.className = !isOut
+        ? 'min-h-[48px] px-3 py-2 rounded-xl text-sm sm:text-base font-bold bg-leaf-600 text-white transition'
+        : 'min-h-[48px] px-3 py-2 rounded-xl text-sm sm:text-base font-bold bg-sand/70 text-ink border border-[#E2DAC8] hover:border-leaf-600 transition';
+      saveState();
+    }
+
+    // 即時更新第 4 關大字小卡預覽中的提醒清單與感謝語
+    function renderCardPreview() {
+      const pickedObjs = state.pickedReminders
+        .map(id => REMINDER_OPTIONS.find(r => r.id === id))
+        .filter(Boolean);
+
+      const titleEl = document.getElementById('card-reminders-title');
+      if (titleEl) {
+        titleEl.textContent = pickedObjs.length > 0
+          ? `一起記住這 ${pickedObjs.length} 件事`
+          : '一起記住這幾件事';
+      }
+
+      const listEl = document.getElementById('card-reminders-list');
+      if (listEl) {
+        if (pickedObjs.length > 0) {
+          listEl.innerHTML = pickedObjs.map((o, idx) => `
+            <li class="flex items-start gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-[#16523C] text-white flex items-center justify-center shrink-0 text-base">${idx + 1}</span>
+              <span>${esc(o.text)}</span>
+            </li>
+          `).join('');
+        } else {
+          listEl.innerHTML = `<li class="text-[#4A5A5E] text-base font-bold">請在上方「步驟 2」挑 1～3 個提醒，選好就會直接出現在這裡喔！</li>`;
+        }
+      }
+
+      document.querySelectorAll('.live-thanks-msg').forEach(el => {
+        el.textContent = state.thanks || DEFAULT_THANKS;
+      });
+    }
+
+    function buildSummaryText() {
+      const pickedTexts = state.pickedReminders
+        .map(id => REMINDER_OPTIONS.find(r => r.id === id)?.text)
+        .filter(Boolean);
+      const lines = [
+        '【巷弄裡的綠色職人：拾起未來｜我的大字小卡】'
+      ];
+      if (pickedTexts.length > 0) {
+        lines.push('我選的分類小提醒：');
+        pickedTexts.forEach((t, idx) => lines.push(`${idx + 1}. ${t}`));
+      }
+      lines.push(`想送給回收夥伴的話：${state.thanks}`);
+      if (state.reflect1.trim()) lines.push(`最讓我意外的發現：${state.reflect1.trim()}`);
+      if (state.reflect2.trim()) lines.push(`回家想多做的小動作：${state.reflect2.trim()}`);
+      lines.push('資源回收免費專線：0800-085717');
+      return lines.join('\n');
+    }
+
+    function copyMySummary() {
+      const text = buildSummaryText();
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast('學習紀錄已經複製好囉！');
+      } catch (e) {
+        toast('沒辦法自動複製，請直接圈選文字。');
+      }
+    }
+
+    // 透過 LINE 分享小卡文字與學習心得
+    function shareToLine() {
+      if (!ensureRemindersPicked('分享到 LINE')) return;
+      state.done.step4 = true;
+      saveState();
+      updateStep4ConfirmUI();
+
+      const msg = buildSummaryText();
+      const lineUrl = `https://line.me/R/msg/text/?${encodeURIComponent(msg)}`;
+      try {
+        const win = window.open(lineUrl, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          copyMySummary();
+          toast('瀏覽器阻擋了新分頁，已先幫你複製文字，可以直接貼進 LINE 喔！');
+        } else {
+          toast('正在開啟 LINE 分享視窗！');
+        }
+      } catch (e) {
+        copyMySummary();
+        toast('無法直接開啟 LINE，已先幫你複製文字，請直接貼上分享！');
+      }
+    }
+
+    // Canvas 繪圖輔助：圓角矩形（兼容所有瀏覽器）
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    // Canvas 繪圖輔助：中英數智慧自動換行
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+      const tokens = String(text || '').match(/[A-Za-z0-9\-]+|./g) || [];
+      let line = '';
+      let curY = y;
+      for (let i = 0; i < tokens.length; i++) {
+        const testLine = line + tokens[i];
+        if (ctx.measureText(testLine).width > maxWidth && line !== '') {
+          ctx.fillText(line, x, curY);
+          line = tokens[i];
+          curY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, curY);
+        curY += lineHeight;
+      }
+      return curY;
+    }
+
+    // 純前端繪製高解析 PNG 圖片（合併卡片外面＋裡面，手機好讀也方便直接傳到 LINE）
+    function downloadCardImage() {
+      if (!ensureRemindersPicked('存成圖片')) return;
+      state.done.step4 = true;
+      saveState();
+      updateStep4ConfirmUI();
+
+      try {
+        const canvas = document.createElement('canvas');
+        const W = 1400;
+        const H = 1960;
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        const fontMain = '"Noto Sans TC", "Inter", system-ui, sans-serif';
+
+        // 整體溫潤背景
+        ctx.fillStyle = '#FAF8F3';
+        ctx.fillRect(0, 0, W, H);
+
+        // ===== 上半部：卡片外面（封底 | 封面） =====
+        const s1Y = 40;
+        const sH = 880;
+        const sX = 40;
+        const sW = 1320;
+        const halfW = sW / 2;
+
+        // 外框底色
+        ctx.save();
+        drawRoundRect(ctx, sX, s1Y, sW, sH, 24);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.clip();
+
+        // 右半封面綠底
+        ctx.fillStyle = '#EEF6F1';
+        ctx.fillRect(sX + halfW, s1Y, halfW, sH);
+
+        // 中央虛線對折線
+        ctx.strokeStyle = '#8E8675';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([12, 10]);
+        ctx.beginPath();
+        ctx.moveTo(sX + halfW, s1Y);
+        ctx.lineTo(sX + halfW, s1Y + sH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // --- 上左：封底 ---
+        const pickedObjs = state.pickedReminders
+          .map(id => REMINDER_OPTIONS.find(r => r.id === id))
+          .filter(Boolean);
+
+        drawRoundRect(ctx, sX + 44, s1Y + 46, 300, 56, 14);
+        ctx.fillStyle = '#16523C';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `900 28px ${fontMain}`;
+        ctx.fillText(`一起記住這 ${pickedObjs.length} 件事`, sX + 68, s1Y + 84);
+
+        let curY = s1Y + 158;
+        pickedObjs.forEach((obj, idx) => {
+          // 圓形編號
+          ctx.beginPath();
+          ctx.arc(sX + 66, curY - 10, 20, 0, Math.PI * 2);
+          ctx.fillStyle = '#16523C';
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `900 24px ${fontMain}`;
+          ctx.textAlign = 'center';
+          ctx.fillText(String(idx + 1), sX + 66, curY - 1);
+          ctx.textAlign = 'left';
+
+          // 提醒文字
+          ctx.fillStyle = '#111827';
+          ctx.font = `700 28px ${fontMain}`;
+          const nextY = drawWrappedText(ctx, obj.text, sX + 102, curY, halfW - 148, 42);
+          curY = Math.max(nextY + 22, curY + 88);
+        });
+
+        // 感謝話框
+        drawRoundRect(ctx, sX + 44, s1Y + 640, halfW - 88, 196, 18);
+        ctx.fillStyle = '#FFF8EB';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#8E4F0A';
+        ctx.stroke();
+
+        ctx.fillStyle = '#8E4F0A';
+        ctx.font = `700 24px ${fontMain}`;
+        ctx.fillText('小朋友想對您說：', sX + 70, s1Y + 688);
+        ctx.fillStyle = '#1E292B';
+        ctx.font = `900 30px ${fontMain}`;
+        drawWrappedText(ctx, state.thanks, sX + 70, s1Y + 738, halfW - 140, 44);
+
+        // --- 上右：封面 ---
+        const cX = sX + halfW + 52;
+        ctx.fillStyle = '#16523C';
+        ctx.font = `900 28px ${fontMain}`;
+        ctx.fillText('大字好讀版', cX, s1Y + 94);
+
+        ctx.fillStyle = '#111827';
+        ctx.font = `900 66px ${fontMain}`;
+        ctx.fillText('回收好賣', cX, s1Y + 190);
+        ctx.fillText('分類小卡', cX, s1Y + 272);
+
+        ctx.fillStyle = '#1F2937';
+        ctx.font = `700 29px ${fontMain}`;
+        ctx.fillText('告訴您怎麼放比較好賣、', cX, s1Y + 356);
+        ctx.fillText('哪些東西政府有加碼收購，', cX, s1Y + 404);
+        ctx.fillText('還有免費電話可以直接問。', cX, s1Y + 452);
+
+        // 封面簡單裝飾（循環圓＋嫩芽）
+        const icX = sX + halfW + halfW / 2;
+        const icY = s1Y + 605;
+        ctx.beginPath();
+        ctx.arc(icX, icY, 72, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#16523C';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(icX, icY + 34);
+        ctx.lineTo(icX, icY - 14);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(icX + 20, icY - 12, 22, 12, -0.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#D4E8DC';
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(icX - 18, icY + 4, 18, 10, 0.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // 封面底部專線
+        ctx.strokeStyle = '#16523C';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cX, s1Y + 754);
+        ctx.lineTo(sX + sW - 52, s1Y + 754);
+        ctx.stroke();
+
+        ctx.fillStyle = '#111827';
+        ctx.font = `700 26px ${fontMain}`;
+        ctx.fillText('資源回收免費專線', cX, s1Y + 812);
+        ctx.fillStyle = '#16523C';
+        ctx.font = `900 38px ${fontMain}`;
+        ctx.textAlign = 'right';
+        ctx.fillText('0800-085717', sX + sW - 52, s1Y + 814);
+        ctx.textAlign = 'left';
+
+        ctx.restore();
+        drawRoundRect(ctx, sX, s1Y, sW, sH, 24);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#C8BFA8';
+        ctx.stroke();
+
+        // 中間提示文字
+        ctx.fillStyle = '#4A5A5E';
+        ctx.font = `700 24px ${fontMain}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('▲ 卡片外面（對折後的封底與封面）　　／　　▼ 卡片裡面（打開來閱讀）', W / 2, 978);
+        ctx.textAlign = 'left';
+
+        // ===== 下半部：卡片裡面（加碼表 | ○× 提醒） =====
+        const s2Y = 1020;
+        const s2H = 900;
+
+        ctx.save();
+        drawRoundRect(ctx, sX, s2Y, sW, s2H, 24);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.clip();
+
+        ctx.strokeStyle = '#8E8675';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([12, 10]);
+        ctx.beginPath();
+        ctx.moveTo(sX + halfW, s2Y);
+        ctx.lineTo(sX + halfW, s2Y + s2H);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // --- 下左：怎麼分比較好賣？ ---
+        drawRoundRect(ctx, sX + 44, s2Y + 46, 300, 56, 14);
+        ctx.fillStyle = '#16523C';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `900 28px ${fontMain}`;
+        ctx.fillText('怎麼分比較好賣？', sX + 68, s2Y + 84);
+
+        // 紙箱報紙提示框
+        drawRoundRect(ctx, sX + 44, s2Y + 132, halfW - 88, 128, 16);
+        ctx.fillStyle = '#F3F4F6';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#9CA3AF';
+        ctx.stroke();
+        ctx.fillStyle = '#111827';
+        ctx.font = `700 27px ${fontMain}`;
+        drawWrappedText(ctx, '紙箱拆膠帶、報紙分開疊，賣價會比全部混在一起高喔！', sX + 68, s2Y + 182, halfW - 136, 42);
+
+        // 政府加碼表
+        drawRoundRect(ctx, sX + 44, s2Y + 286, halfW - 88, 374, 16);
+        ctx.fillStyle = '#FFF8EB';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#8E4F0A';
+        ctx.stroke();
+
+        ctx.fillStyle = '#8E4F0A';
+        ctx.font = `900 28px ${fontMain}`;
+        ctx.fillText('政府加碼收購價（每公斤）：', sX + 68, s2Y + 340);
+
+        const bonusLines = [
+          '• 紙便當盒：18 元',
+          '• 保麗龍：16 元',
+          '• 其他塑膠瓶罐：12 元',
+          '• 鐵罐／單色玻璃：7 元',
+          '• 鋁罐／雜色玻璃：6 元'
+        ];
+        ctx.fillStyle = '#111827';
+        ctx.font = `700 28px ${fontMain}`;
+        bonusLines.forEach((txt, idx) => {
+          ctx.fillText(txt, sX + 74, s2Y + 398 + idx * 50);
+        });
+
+        ctx.fillStyle = '#374151';
+        ctx.font = `700 23px ${fontMain}`;
+        drawWrappedText(ctx, '一般紙箱和報紙沒有加碼；鋁罐賣一般站通常更划算，詳細辦法打免費電話問最準！', sX + 48, s2Y + 720, halfW - 96, 36);
+
+        // --- 下右：整理前看一眼 ---
+        const rX = sX + halfW + 44;
+        drawRoundRect(ctx, rX, s2Y + 46, halfW - 88, 56, 14);
+        ctx.fillStyle = '#111827';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `900 25px ${fontMain}`;
+        ctx.fillText('整理前看一眼（○ 會收 ／ × 易拒收）', rX + 24, s2Y + 83);
+
+        const rules = [
+          { ok: true, text: '回收站會收：瓶罐倒乾、紙餐盒沖洗壓扁，好搬又好賣。', y: s2Y + 132, h: 142 },
+          { ok: true, text: '回收站會收：玻璃分顏色放好，碎玻璃用厚紙包好並寫提醒。', y: s2Y + 296, h: 142 },
+          { ok: false, text: '容易被拒收：沾滿油的紙盒、淋濕發霉的紙箱，常會被退回拒收或扣價。', y: s2Y + 460, h: 164 }
+        ];
+        rules.forEach(r => {
+          drawRoundRect(ctx, rX, r.y, halfW - 88, r.h, 16);
+          ctx.fillStyle = r.ok ? '#EEF6F1' : '#FEF2F0';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = r.ok ? '#16523C' : '#9E382A';
+          ctx.stroke();
+
+          ctx.fillStyle = r.ok ? '#16523C' : '#9E382A';
+          ctx.font = `900 40px ${fontMain}`;
+          ctx.fillText(r.ok ? '○' : '×', rX + 22, r.y + 58);
+
+          ctx.fillStyle = '#111827';
+          ctx.font = `700 26px ${fontMain}`;
+          drawWrappedText(ctx, r.text, rX + 76, r.y + 48, halfW - 186, 40);
+        });
+
+        // 底部深綠電話框
+        drawRoundRect(ctx, rX, s2Y + 662, halfW - 88, 186, 20);
+        ctx.fillStyle = '#16523C';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 26px ${fontMain}`;
+        ctx.fillText('免上網・直接免費打電話問', rX + 30, s2Y + 722);
+        ctx.font = `900 54px ${fontMain}`;
+        ctx.fillText('0800-085717', rX + 30, s2Y + 802);
+
+        ctx.restore();
+        drawRoundRect(ctx, sX, s2Y, sW, s2H, 24);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#C8BFA8';
+        ctx.stroke();
+
+        // 觸發下載 PNG
+        const fileName = '巷弄裡的綠色職人_大字小卡.png';
+        if (canvas.toBlob) {
+          canvas.toBlob((blob) => {
+            if (!blob) {
+              toast('圖片產生失敗，可以改按「存成 PDF」喔！');
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            toast('大字小卡圖片已開始下載！');
+          }, 'image/png');
+        } else {
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          toast('大字小卡圖片已開始下載！');
+        }
+      } catch (e) {
+        console.error('PNG export error:', e);
+        toast('目前瀏覽器無法直接存圖，可以改用「存成 PDF」或截圖保存喔！');
+      }
+    }
+
+    // 列印／存成 PDF：交由大人印出 A4 橫式雙面小卡
+    function stripIds(node) {
+      if (node.removeAttribute) node.removeAttribute('id');
+      node.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+      return node;
+    }
+
+    function printCard() {
+      if (!ensureRemindersPicked('存成 PDF')) return;
+      state.done.step4 = true;
+      saveState();
+      updateStep4ConfirmUI();
+
+      renderCardPreview();
+      const out = stripIds(document.getElementById('card-outside').cloneNode(true));
+      const inn = stripIds(document.getElementById('card-inside').cloneNode(true));
+
+      out.className = 'print-sheet';
+      inn.className = 'print-sheet';
+
+      Array.from(out.children).forEach((c, i) => {
+        c.classList.add('print-panel');
+        if (i === 0) c.classList.add('print-fold');
+      });
+      Array.from(inn.children).forEach((c, i) => {
+        c.classList.add('print-panel');
+        if (i === 0) c.classList.add('print-fold');
+      });
+
+      const root = document.getElementById('print-card-root');
+      root.innerHTML = '';
+      root.appendChild(out);
+      root.appendChild(inn);
+
+      try {
+        window.print();
+      } catch (e) {
+        toast('沒辦法打開列印視窗，請確認瀏覽器設定。');
+      }
+    }
+
+    // ---------- 8. 彈窗與無障礙控制 ----------
+    const MODAL_IDS = ['modal-teacher', 'modal-clear'];
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      const anyOpen = MODAL_IDS.some(mid => {
+        const m = document.getElementById(mid);
+        return m && !m.classList.contains('hidden');
+      });
+      if (!anyOpen) document.body.classList.remove('modal-open');
+    }
+
+    function handleBackdropClick(event, id) {
+      if (event.target === event.currentTarget) {
+        closeModal(id);
+      }
+    }
+
+    // 鍵盤 Esc 關閉所有開啟中的彈窗
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        MODAL_IDS.forEach(mid => {
+          const m = document.getElementById(mid);
+          if (m && !m.classList.contains('hidden')) {
+            closeModal(mid);
+          }
+        });
+      }
+    });
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2600);
+    }
+
+    function resetAll() {
+      cancelAiScan();
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      state = createDefaultState();
+      closeModal('modal-clear');
+      init();
+      toast('已經全部重置，可以重新開始囉！');
+    }
+
+    // ---------- 9. 初始化 ----------
+    function init() {
+      // 第 1 關還原
+      const slider = document.getElementById('guess-slider');
+      slider.value = state.guessValue;
+      document.getElementById('guess-val').textContent = `${state.guessValue} 袋（${state.guessValue}%）`;
+      if (state.guessRevealed) {
+        updateGuessReplyText();
+        document.getElementById('guess-reveal').classList.remove('hidden');
+      } else {
+        document.getElementById('guess-reply').textContent = '';
+        document.getElementById('guess-reveal').classList.add('hidden');
+      }
+
+      renderFriendlyNames();
+      if (state.selectedNameIdx !== null && FRIENDLY_NAMES[state.selectedNameIdx]) {
+        const item = FRIENDLY_NAMES[state.selectedNameIdx];
+        const box = document.getElementById('name-detail');
+        box.className = 'fade-in bg-leaf-50 border-2 border-leaf-600 rounded-2xl p-5 text-base text-ink leading-relaxed';
+        box.innerHTML = `<strong class="text-lg text-leaf-700">${esc(item.term)}（${esc(item.place)}）</strong><br/>${esc(item.desc)}`;
+      } else {
+        const box = document.getElementById('name-detail');
+        box.className = 'bg-sand/70 rounded-2xl p-5 border border-[#E2DAC8] text-base text-subink leading-relaxed';
+        box.textContent = '點選上面任一張卡片，就能看到這個稱呼是在什麼場合使用、代表什麼意思。';
+      }
+
+      // 第 2 關還原
+      setVehicle(state.vehicle);
+      setSellMode(state.sellMode);
+      renderItemPool();
+      renderDrawnWeather();
+      renderCart();
+
+      // 第 3 關還原
+      renderAiGrid();
+      setAiStage(AI_ITEMS.find(x => x.id === state.aiSampleId) || AI_ITEMS[0]);
+
+      // 第 4 關還原
+      renderReminderChips();
+      document.getElementById('reflect-1').value = state.reflect1 || '';
+      document.getElementById('reflect-2').value = state.reflect2 || '';
+      const rawThanks = state.thanks === DEFAULT_THANKS ? '' : state.thanks;
+      document.getElementById('thanks-input').value = rawThanks;
+      document.getElementById('thanks-count').textContent = `${rawThanks.length} / 36 字`;
+      setCardPreviewTab(state.cardPreviewTab || 'out');
+      renderCardPreview();
+      updateStep4ConfirmUI();
+      updateBadges();
+
+      goTab(state.tab || 'step1');
+    }
+
+    window.addEventListener('load', () => {
+      try {
+        loadState();
+        init();
+      } catch (err) {
+        console.error('Init error:', err);
+      }
+    });
+  </script>
+</body>
+</html>

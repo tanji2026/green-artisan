@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02_巷弄裡的綠色職人拾起未來_四關互動教案（A2 橫式看板 v2）</title>
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入繁體中文與英數字型（與 index.html、看板 01 v2 完全一致） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- 載入高解析圖片匯出套件 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    /* =========================================================
+       基礎與預覽工作台樣式（無重複定義，與看板 01 v2 統一）
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #242A2C;
+      color: #1E292B;
+      font-family: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* 等寬數字，讓時間軸、金額與百分比俐落對齊 */
+    .num-font {
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 預覽縮放舞台 */
+    #stage-viewport {
+      width: 100%;
+      padding: 20px 16px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: auto;
+    }
+
+    #stage-frame {
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    #stage-scaler {
+      transform-origin: top left;
+      width: 1754px;
+      height: 1240px;
+    }
+
+    /* =========================================================
+       A2 橫式看板畫布（1754 × 1240 px，×4 匯出即為 300 dpi 7016 × 4961 px）
+       四邊內距固定 64 px（大於 20 mm 印刷安全邊距），可用區 1626 × 1112 px
+       ========================================================= */
+    #poster-board {
+      position: relative;
+      width: 1754px;
+      height: 1240px;
+      background-color: #FAF8F3;
+      color: #1E292B;
+      padding: 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* 20 mm 安全邊距輔助線（約 59 px，僅供完稿檢查，匯出時自動隱藏） */
+    #safe-guide {
+      position: absolute;
+      inset: 59px;
+      border: 2px dashed rgba(158, 56, 42, 0.5);
+      pointer-events: none;
+      z-index: 40;
+      display: none;
+    }
+
+    #safe-guide.visible {
+      display: block;
+    }
+
+    #safe-guide::after {
+      content: "20 mm 印刷安全邊距（全數內容已收於框內，匯出時自動隱藏）";
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      background: rgba(158, 56, 42, 0.92);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    /* 降噪卡片：無陰影、極細框線，內層不疊框中框 */
+    .stage-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E8E1D2;
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .info-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E8E1D2;
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    /* 關卡標籤（清楚區分上方四關與下方純文字資訊欄） */
+    .stage-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background-color: #1D6B4E;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    /* 實機截圖槽位（16:10 比例，移除所有假瀏覽器圓點與重複分頁） */
+    .shot-slot {
+      position: relative;
+      background-color: #FAF8F3;
+      border: 1px solid #E4DCCB;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 100%;
+      width: 100%;
+    }
+
+    /* 上傳實機截圖後覆蓋整個槽位，等比完整呈現、底色與網頁背景一致不突兀 */
+    .shot-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #FAF8F3;
+      display: none;
+      z-index: 5;
+    }
+
+    .shot-img.loaded {
+      display: block;
+    }
+
+    /* 尚未上傳實機截圖時的乾淨備用畫面 */
+    .shot-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* =========================================================
+       A2 橫式向量列印樣式（另存 PDF 時使用）
+       ========================================================= */
+    @media print {
+      @page {
+        size: 594mm 420mm;
+        margin: 0;
+      }
+
+      html, body {
+        width: 594mm !important;
+        height: 420mm !important;
+        background: #FAF8F3 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print,
+      #safe-guide {
+        display: none !important;
+      }
+
+      #stage-viewport {
+        padding: 0 !important;
+        display: block !important;
+        overflow: hidden !important;
+      }
+
+      #stage-frame {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        width: 594mm !important;
+        height: 420mm !important;
+      }
+
+      #stage-scaler {
+        transform: scale(1.2804) !important;
+        transform-origin: top left !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       頂部輸出與實機截圖替換工具列（絕不列入匯出 JPG 或列印 PDF）
+       ========================================================= -->
+  <div id="studio-toolbar" class="no-print sticky top-0 z-50 bg-[#182022] text-white border-b border-white/10 px-4 py-3 shadow-lg" data-html2canvas-ignore="true">
+    <div class="max-w-[1560px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- 左：規格識別 -->
+      <div class="flex items-center gap-2.5">
+        <span class="px-2.5 py-1 rounded-md bg-[#1D6B4E] text-xs font-extrabold tracking-wider">A2 橫式看板 02（v2）</span>
+        <span class="text-xs sm:text-sm font-bold text-white/85">594 × 420 mm（300 dpi：7016 × 4961 px）</span>
+      </div>
+
+      <!-- 中：四關實機截圖一鍵替換 -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-xs font-bold text-white/60 mr-1">實機截圖：</span>
+        <button type="button" id="btn-up-1" onclick="triggerUpload(1)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition">
+          換圖：關卡 1
+        </button>
+        <button type="button" id="btn-up-2" onclick="triggerUpload(2)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition">
+          換圖：關卡 2
+        </button>
+        <button type="button" id="btn-up-3" onclick="triggerUpload(3)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition">
+          換圖：關卡 3
+        </button>
+        <button type="button" id="btn-up-4" onclick="triggerUpload(4)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition">
+          換圖：關卡 4
+        </button>
+        <button type="button" id="btn-reset-shots" onclick="resetAllScreenshots()" class="hidden px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-red-900/50 border border-white/15 text-xs font-bold text-white/80 transition">
+          還原備用圖
+        </button>
+
+        <!-- 隱藏檔案選擇器 -->
+        <input type="file" id="file-shot-1" accept="image/*" class="hidden" onchange="handleShotUpload(1, this)" />
+        <input type="file" id="file-shot-2" accept="image/*" class="hidden" onchange="handleShotUpload(2, this)" />
+        <input type="file" id="file-shot-3" accept="image/*" class="hidden" onchange="handleShotUpload(3, this)" />
+        <input type="file" id="file-shot-4" accept="image/*" class="hidden" onchange="handleShotUpload(4, this)" />
+      </div>
+
+      <!-- 右：預覽與匯出按鈕 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="toggleSafeGuide()" id="btn-guide" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition">
+          顯示安全邊距線
+        </button>
+        <button type="button" onclick="toggleZoomMode()" id="btn-zoom" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition">
+          切換 100% 檢視
+        </button>
+        <button type="button" onclick="exportPosterJpg(2)" id="btn-export-2x" class="px-3.5 py-2 rounded-lg bg-[#2A7C5E] hover:bg-[#23694F] text-xs font-bold transition">
+          匯出預覽 JPG (150 dpi)
+        </button>
+        <button type="button" onclick="exportPosterJpg(4)" id="btn-export-4x" class="px-4 py-2 rounded-lg bg-[#D9821E] hover:bg-[#BF7016] text-white text-xs font-extrabold shadow transition">
+          匯出初審 JPG (300 dpi)
+        </button>
+        <button type="button" onclick="printPosterPdf()" class="px-3.5 py-2 rounded-lg bg-white text-[#182022] hover:bg-gray-100 text-xs font-extrabold transition">
+          另存 PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量狀態提示氣泡（不列入匯出） -->
+  <div id="status-toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 bg-[#16523C] text-white text-sm font-bold px-5 py-3 rounded-xl shadow-2xl border border-white/20" data-html2canvas-ignore="true"></div>
+
+  <!-- =========================================================
+       A2 橫式看板預覽舞台與本體（1626 × 1112 px 精算垂直預算，零裁切）
+       ========================================================= -->
+  <div id="stage-viewport">
+    <div id="stage-frame">
+      <div id="stage-scaler">
+        <article id="poster-board" aria-label="巷弄裡的綠色職人：拾起未來 看板 02">
+
+          <!-- 20 mm 安全邊距輔助線（匯出時自動隱藏） -->
+          <div id="safe-guide" data-html2canvas-ignore="true"></div>
+
+          <!-- =================================================
+               頁首區（與看板 01 完全一致：僅保留作品主標題）
+               ================================================= -->
+          <header style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1D6B4E; padding-bottom:14px; flex-shrink:0;">
+            <h1 style="margin:0; font-size:42px; font-weight:900; color:#16523C; letter-spacing:-0.01em; line-height:1.12;">
+              巷弄裡的綠色職人：拾起未來
+            </h1>
+          </header>
+
+          <!-- =================================================
+               80 分鐘兩節課橫向時間軸（約 44 px，收斂年級與時間資訊）
+               ================================================= -->
+          <section aria-label="80 分鐘兩節課時間分配" style="height:44px; margin-top:12px; background:#FFFFFF; border:1px solid #E8E1D2; border-radius:10px; padding:0 18px; display:grid; grid-template-columns:auto 1px 1fr 1px 1fr; align-items:center; gap:18px; flex-shrink:0;">
+            <span style="font-size:14px; font-weight:900; color:#1E292B; white-space:nowrap;">
+              國小五、六年級｜2 節課 80 分鐘
+            </span>
+
+            <div style="height:22px; background:#DED6C4;"></div>
+
+            <!-- 第 1 節（40 分鐘） -->
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="font-size:13.5px; font-weight:900; color:#16523C; white-space:nowrap;">第 1 節（40 分）</span>
+              <div style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:#1E292B; white-space:nowrap;">
+                <span>關卡 1 認識夥伴 <span class="num-font" style="color:#4A5A5E; font-weight:600;">（12 分）</span></span>
+                <span style="color:#1D6B4E; font-weight:900;">→</span>
+                <span>關卡 2 分類挑戰 <span class="num-font" style="color:#4A5A5E; font-weight:600;">（28 分）</span></span>
+              </div>
+            </div>
+
+            <div style="height:22px; background:#DED6C4;"></div>
+
+            <!-- 第 2 節（40 分鐘） -->
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="font-size:13.5px; font-weight:900; color:#8E4F0A; white-space:nowrap;">第 2 節（40 分）</span>
+              <div style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:#1E292B; white-space:nowrap;">
+                <span>關卡 3 考考 AI <span class="num-font" style="color:#4A5A5E; font-weight:600;">（22 分）</span></span>
+                <span style="color:#1D6B4E; font-weight:900;">→</span>
+                <span>關卡 4 做張小卡 <span class="num-font" style="color:#4A5A5E; font-weight:600;">（18 分）</span></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================
+               主視覺 2×2 四關展示區（放大至 736 px；截圖槽位 456 × 286 px，約 16:10）
+               ================================================= -->
+          <div style="height:736px; margin-top:14px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:16px; flex-shrink:0;">
+
+            <!-- ========== 關卡 1｜認識夥伴 ========== -->
+            <section class="stage-card">
+              <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+                <span class="stage-tag">關卡 1</span>
+                <h2 style="margin:0; font-size:20px; font-weight:900; color:#1E292B;">認識夥伴</h2>
+              </div>
+
+              <div style="flex:1; display:grid; grid-template-columns:456px 1fr; gap:16px; min-height:0;">
+                <!-- 左：實機截圖槽位（可於頂部工具列一鍵換圖，未換圖時顯示乾淨備用畫面） -->
+                <div class="shot-slot">
+                  <img id="shot-img-1" class="shot-img" alt="關卡 1 實機截圖" />
+                  <div id="shot-fallback-1" class="shot-fallback" style="justify-content:center; gap:14px;">
+                    <div style="background:#FFFFFF; border:1px solid #E5DEC9; border-radius:8px; padding:11px 13px; display:flex; flex-direction:column; gap:8px;">
+                      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+                        <span style="font-size:11px; font-weight:900; color:#1E292B;">把全臺一年回收分成 100 大袋，他們整理了幾袋？</span>
+                        <span class="num-font" style="font-size:11.5px; font-weight:900; color:#1D6B4E; white-space:nowrap;">我猜 9 袋</span>
+                      </div>
+                      <div style="position:relative; height:6px; background:#DCD4C0; border-radius:4px;">
+                        <div style="width:45%; height:100%; background:#1D6B4E; border-radius:4px;"></div>
+                        <div style="position:absolute; left:45%; top:50%; transform:translate(-50%,-50%); width:12px; height:12px; border-radius:50%; background:#1D6B4E; border:2px solid #FFFFFF;"></div>
+                      </div>
+                      <div style="background:#EEF6F1; border-radius:6px; padding:8px 10px; display:flex; flex-direction:column; gap:6px;">
+                        <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:800; color:#334155;">
+                          <span>清潔隊資源回收車</span><span class="num-font">約 10 袋（約 10%）</span>
+                        </div>
+                        <div style="height:6px; background:#FFFFFF; border-radius:3px; overflow:hidden;"><div style="width:100%; height:100%; background:#64748B;"></div></div>
+                        <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:900; color:#16523C;">
+                          <span>列冊資收個體戶</span><span class="num-font">約 9 袋（約 9%）</span>
+                        </div>
+                        <div style="height:6px; background:#FFFFFF; border-radius:3px; overflow:hidden;"><div style="width:92%; height:100%; background:#1D6B4E;"></div></div>
+                      </div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:6px;">
+                      <div style="font-size:10px; font-weight:900; color:#1E292B;">大家怎麼稱呼這群幫忙做回收的夥伴？（6 張稱呼卡）</div>
+                      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
+                        <div style="background:#EEF6F1; border:1.5px solid #1D6B4E; border-radius:6px; padding:7px 8px;">
+                          <div style="font-size:10px; font-weight:900; color:#16523C;">資收個體戶</div>
+                          <div style="font-size:8.5px; color:#4A5A5E;">政策常見名稱</div>
+                        </div>
+                        <div style="background:#FFFFFF; border:1px solid #DCD4C0; border-radius:6px; padding:7px 8px;">
+                          <div style="font-size:10px; font-weight:900; color:#1E292B;">綠色職人</div>
+                          <div style="font-size:8.5px; color:#4A5A5E;">環保教育稱呼</div>
+                        </div>
+                        <div style="background:#FFFFFF; border:1px solid #DCD4C0; border-radius:6px; padding:7px 8px;">
+                          <div style="font-size:10px; font-weight:900; color:#1E292B;">紐約 Canners</div>
+                          <div style="font-size:8.5px; color:#4A5A5E;">巴西 Catadores</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 右：精簡教學說明 -->
+                <div style="display:flex; flex-direction:column; justify-content:center; gap:14px;">
+                  <div>
+                    <div style="font-size:14.5px; font-weight:900; color:#16523C;">學生在網頁上做什麼</div>
+                    <p style="margin:4px 0 0; font-size:14px; font-weight:500; color:#1E292B; line-height:1.55;">
+                      拖動「100 大袋」滑桿猜測回收比例，並點選 6 張臺灣與國際稱呼卡，認識不同場合表達尊重的說法。
+                    </p>
+                  </div>
+                  <div style="border-top:1px solid #ECE6D8; padding-top:12px;">
+                    <div style="font-size:14.5px; font-weight:900; color:#16523C;">這一關想帶孩子看到的事</div>
+                    <p style="margin:4px 0 0; font-size:14px; font-weight:500; color:#4A5A5E; line-height:1.55;">
+                      知道列冊資收個體戶的年回收量幾乎與清潔隊相當，也認識這群平均將近 70 歲、約七成為女性的社區夥伴。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ========== 關卡 2｜分類挑戰 ========== -->
+            <section class="stage-card">
+              <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+                <span class="stage-tag">關卡 2</span>
+                <h2 style="margin:0; font-size:20px; font-weight:900; color:#1E292B;">分類挑戰</h2>
+              </div>
+
+              <div style="flex:1; display:grid; grid-template-columns:456px 1fr; gap:16px; min-height:0;">
+                <!-- 左：實機截圖槽位 -->
+                <div class="shot-slot">
+                  <img id="shot-img-2" class="shot-img" alt="關卡 2 實機截圖" />
+                  <div id="shot-fallback-2" class="shot-fallback" style="display:grid; grid-template-columns:1.06fr 0.94fr; gap:10px;">
+                    <!-- 左半：運具、物品加減與突發狀況 -->
+                    <div style="display:flex; flex-direction:column; justify-content:space-between; gap:6px;">
+                      <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; font-size:9.5px; font-weight:800;">
+                        <div style="background:#EEF6F1; border:1.5px solid #1D6B4E; border-radius:6px; padding:5px 7px; color:#16523C;">手推車 25 kg</div>
+                        <div style="background:#FFF8EB; border:1.5px solid #8E4F0A; border-radius:6px; padding:5px 7px; color:#8E4F0A;">政府加碼收購</div>
+                      </div>
+
+                      <div style="background:#FFFFFF; border:1.5px solid #1D6B4E; border-radius:7px; padding:7px 9px; display:flex; flex-direction:column; gap:6px;">
+                        <div style="display:flex; justify-content:space-between; font-size:9.5px; font-weight:900;">
+                          <span>紙便當盒 (2kg)</span><span style="color:#8E4F0A;">加碼 18 元／公斤</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; background:#FAF8F3; border:1px solid #1D6B4E; border-radius:5px; padding:3px 6px; font-size:9.5px; font-weight:900;">
+                          <span style="background:#EFEBE0; padding:0 6px; border-radius:3px;">－</span>
+                          <span style="color:#16523C;">已放 1 份</span>
+                          <span style="background:#1D6B4E; color:#FFFFFF; padding:0 6px; border-radius:3px;">＋</span>
+                        </div>
+                      </div>
+
+                      <div style="background:#FFFFFF; border:1.5px solid #1D6B4E; border-radius:7px; padding:7px 9px; display:flex; flex-direction:column; gap:6px;">
+                        <div style="display:flex; justify-content:space-between; font-size:9.5px; font-weight:900;">
+                          <span>報紙 (3kg)</span><span style="color:#4A5A5E;">分疊 6 元／公斤</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; background:#FAF8F3; border:1px solid #1D6B4E; border-radius:5px; padding:3px 6px; font-size:9.5px; font-weight:900;">
+                          <span style="background:#EFEBE0; padding:0 6px; border-radius:3px;">－</span>
+                          <span style="color:#16523C;">已放 1 份</span>
+                          <span style="background:#1D6B4E; color:#FFFFFF; padding:0 6px; border-radius:3px;">＋</span>
+                        </div>
+                      </div>
+
+                      <div style="background:#F3EFE4; border-left:3px solid #1D6B4E; border-radius:4px; padding:6px 8px; font-size:9px; font-weight:800; color:#1E292B; line-height:1.35;">
+                        突發狀況：下雨，紙類價格打 75 折
+                      </div>
+                    </div>
+
+                    <!-- 右半：我的車車（數值嚴格校正一致） -->
+                    <div style="background:#FFFFFF; border:1px solid #E5DEC9; border-radius:8px; padding:9px; display:flex; flex-direction:column; justify-content:space-between; gap:6px;">
+                      <div style="display:flex; flex-direction:column; gap:6px;">
+                        <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:900;">
+                          <span>我的車車</span><span class="num-font" style="color:#16523C;">5 / 25 kg</span>
+                        </div>
+                        <div style="height:5px; background:#EAE4D5; border-radius:3px; overflow:hidden;"><div style="width:20%; height:100%; background:#1D6B4E;"></div></div>
+
+                        <div style="background:#FAF8F3; border-radius:6px; padding:6px 8px;">
+                          <div style="display:flex; justify-content:space-between; font-size:9.5px; font-weight:900;">
+                            <span>紙便當盒</span><span class="num-font" style="color:#16523C;">36 元</span>
+                          </div>
+                          <div style="font-size:8px; font-weight:600; color:#4A5A5E; margin-top:1px;">（淋膜不受雨影響）</div>
+                          <div style="margin-top:4px; background:#1D6B4E; color:#FFFFFF; font-size:8.5px; font-weight:700; text-align:center; padding:3px; border-radius:4px;">✓ 已整理：擦油沖洗</div>
+                        </div>
+
+                        <div style="background:#FAF8F3; border-radius:6px; padding:6px 8px;">
+                          <div style="display:flex; justify-content:space-between; font-size:9.5px; font-weight:900;">
+                            <span>報紙</span><span class="num-font" style="color:#4A5A5E;">3.6 元</span>
+                          </div>
+                          <div style="margin-top:4px; background:#FFFFFF; border:1px solid #1E292B; color:#1E292B; font-size:8.5px; font-weight:800; text-align:center; padding:3px; border-radius:4px;">整理後多 9.9 元</div>
+                        </div>
+                      </div>
+
+                      <div style="background:#EEF6F1; border-radius:6px; padding:7px 9px;">
+                        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                          <span style="font-size:9px; font-weight:800; color:#16523C;">政府加碼</span>
+                          <span class="num-font" style="font-size:14px; font-weight:900; color:#16523C;">39.6 元</span>
+                        </div>
+                        <div style="font-size:8.5px; font-weight:700; color:#4A5A5E;">一般回收站：8.2 元</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 右：精簡教學說明 -->
+                <div style="display:flex; flex-direction:column; justify-content:center; gap:14px;">
+                  <div>
+                    <div style="font-size:14.5px; font-weight:900; color:#16523C;">學生在網頁上做什麼</div>
+                    <p style="margin:4px 0 0; font-size:14px; font-weight:500; color:#1E292B; line-height:1.55;">
+                      選擇推車或機車，增減 6 樣常見回收物並逐一按「整理好」，同時抽突發狀況卡比較民間站與政府加碼收購的總金額。
+                    </p>
+                  </div>
+                  <div style="border-top:1px solid #ECE6D8; padding-top:12px;">
+                    <div style="font-size:14.5px; font-weight:900; color:#16523C;">這一關想帶孩子看到的事</div>
+                    <p style="margin:4px 0 0; font-size:14px; font-weight:500; color:#4A5A5E; line-height:1.55;">
+                      看見撕膠帶、報紙分疊與洗淨紙餐盒對賣價的影響，並體會天候與行情波動；完成獲得「分類小高手」徽章。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ========== 關卡 3｜考考 AI ========== -->
+            <section class="stage-card">
+              <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+                <span class="stage-tag">關卡 3</span>
+                <h2 style="margin:0; font-size:20px; font-weight:900; color:#1E292B;">考考 AI</h2>
+              </div>
+
+              <div style="flex:1; display:grid; grid-template-columns:456px 1fr; gap:16px; min-height:0;">
+                <!-- 左：實機截圖槽位 -->
+                <div class="shot-slot">
+                  <img id="shot-img-3" class="shot-img" alt="關卡 3 實機截圖" />
+                  <div id="shot-fallback-3" class="shot-fallback">
+                    <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:4px; font-size:8.5px; font-weight:800; text-align:center;">
+                      <div style="background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; padding:4px 2px; color:#4A5A5E;">寶特瓶 ✓</div>
+                      <div style="background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; padding:4px 2px; color:#4A5A5E;">鋁罐 ✓</div>
+                      <div style="background:#EEF6F1; border:1.5px solid #1D6B4E; border-radius:5px; padding:4px 2px; color:#16523C;">便當盒</div>
+                      <div style="background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; padding:4px 2px; color:#4A5A5E;">反光瓶</div>
+                      <div style="background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; padding:4px 2px; color:#4A5A5E;">油紙箱</div>
+                      <div style="background:#FFFFFF; border:1px solid #DCD4C0; border-radius:5px; padding:4px 2px; color:#4A5A5E;">濕報紙</div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:162px 1fr; gap:10px; flex:1;">
+                      <div style="background:#F3EFE4; border-radius:8px; padding:10px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
+                        <svg viewBox="0 0 96 68" width="126" height="90">
+                          <path d="M10 26l22-12h52L64 52H10V26z" fill="#FFFFFF" stroke="#4A5A5E" stroke-width="2.8"/>
+                          <path d="M24 30h34l-7 15H19l5-15z" fill="#EEF6F1" stroke="#1D6B4E" stroke-width="2" stroke-dasharray="4 2"/>
+                          <line x1="6" y1="33" x2="90" y2="33" stroke="#1D6B4E" stroke-width="2.5" opacity="0.7"/>
+                          <text x="48" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9E382A">內層有薄塑膠膜</text>
+                        </svg>
+                        <div style="width:100%; background:#1D6B4E; color:#FFFFFF; font-size:9.5px; font-weight:800; text-align:center; padding:6px; border-radius:5px;">
+                          讓 AI 鏡頭掃描
+                        </div>
+                      </div>
+
+                      <div style="display:flex; flex-direction:column; justify-content:space-between; gap:7px;">
+                        <div style="background:#FFFFFF; border:1px solid #E5DEC9; border-radius:7px; padding:8px 10px; display:flex; flex-direction:column; gap:6px;">
+                          <div style="font-size:9.5px; font-weight:900; color:#1E292B; line-height:1.4;">
+                            模擬鏡頭說：「這是一般紙盒，可直接混進一般紙類。」
+                          </div>
+                          <!-- 機率條精確加總 58% + 34% + 8% = 100% -->
+                          <div style="display:flex; justify-content:space-between; font-size:8.5px; font-weight:700; color:#4A5A5E;">
+                            <span style="color:#16523C; font-weight:800;">一般紙類 58%</span>
+                            <span>紙容器 34%</span>
+                            <span>其他 8%</span>
+                          </div>
+                          <div style="display:flex; height:6px; border-radius:3px; overflow:hidden; background:#EAE4D5;">
+                            <div style="width:58%; background:#1D6B4E;"></div>
+                            <div style="width:34%; background:#94A3B8;"></div>
+                            <div style="width:8%; background:#CBD5E1;"></div>
+                          </div>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:9.5px; font-weight:800; text-align:center;">
+                          <div style="background:#FFFFFF; border:1px solid #CFC7B4; border-radius:6px; padding:6px; color:#4A5A5E;">○ AI 判斷正確</div>
+                          <div style="background:#16523C; color:#FFFFFF; border-radius:6px; padding:6px;">× AI 判斷錯了</div>
+                        </div>
+
+                        <div style="background:#EEF6F1; border-radius:6px; padding:7px 9px; font-size:9px; font-weight:700; color:#16523C; line-height:1.42;">
+                          抓到錯誤！內層有防水塑膠膜，鏡頭看不穿，必須獨立分成紙容器類。
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 右：聚焦兒少資安、鏡頭盲點與白話進度說明 -->
+                <div style="display:flex; flex-direction:column; justify-content:center; gap:14px;">
+                  <div>
+                    <div style="font-size:14.5px; font-weight:900; color:#16523C;">不採用生成式 AI 或雲端辨識</div>
+                    <p style="margin:4px 0 0; font-size:14px; font-weight:500; color:#1E292B; line-height:1.55;">
+                      保護孩子資安與隱私，不拍人臉、不上傳影像；鏡頭遇到反光、塑膠膜、油污或雜亂桌面容易誤判，也可搭配看板 03 的單色背板實驗。
+                    </p>
+                  </div>
+                  <div style="border-top:1px solid #ECE6D8; padding-top:12px;">
+                    <div style="font-size:14.5px; font-weight:900; color:#8E4F0A;">進度說明</div>
+                    <p style="margin:4px 0 0; font-size:14px; font-weight:500; color:#4A5A5E; line-height:1.55;">
+                      目前先用模擬題，確保教室沒鏡頭也能上課；下一階段再加入電腦本機辨識（TF.js），一樣不拍人臉、不上傳網路。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ========== 關卡 4｜做張小卡 ========== -->
+            <section class="stage-card">
+              <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+                <span class="stage-tag">關卡 4</span>
+                <h2 style="margin:0; font-size:20px; font-weight:900; color:#1E292B;">做張小卡</h2>
+              </div>
+
+              <div style="flex:1; display:grid; grid-template-columns:456px 1fr; gap:16px; min-height:0;">
+                <!-- 左：實機截圖槽位 -->
+                <div class="shot-slot">
+                  <img id="shot-img-4" class="shot-img" alt="關卡 4 實機截圖" />
+                  <div id="shot-fallback-4" class="shot-fallback">
+                    <div style="flex:1; display:grid; grid-template-columns:1fr 1fr; border:1px solid #C8BFA8; border-radius:8px; overflow:hidden; background:#FFFFFF;">
+                      <!-- 封底（與看板 03 文案完全一致） -->
+                      <div style="padding:11px 12px; border-right:1.5px dashed #8E8675; display:flex; flex-direction:column; justify-content:space-between;">
+                        <div style="display:flex; flex-direction:column; gap:7px;">
+                          <div style="font-size:9.5px; font-weight:900; color:#FFFFFF; background:#16523C; padding:3px 7px; border-radius:4px; align-self:flex-start;">一起記住這 3 件事</div>
+                          <div style="font-size:9.5px; font-weight:700; color:#1E292B; line-height:1.55;">
+                            1. 紙箱先撕膠帶、拆平再綁好。<br/>
+                            2. 紙便當盒沖一下，別混進紙類。<br/>
+                            3. 不清楚辦法，打 0800-085717。
+                          </div>
+                        </div>
+                        <div style="background:#FFF8EB; border-left:3px solid #8E4F0A; border-radius:4px; padding:6px 8px;">
+                          <div style="font-size:8px; font-weight:800; color:#8E4F0A;">小朋友想對您說：</div>
+                          <div style="font-size:9.5px; font-weight:900; color:#1E292B; margin-top:2px;">謝謝您讓巷弄變乾淨，辛苦了！</div>
+                        </div>
+                      </div>
+
+                      <!-- 封面 -->
+                      <div style="background:#EEF6F1; padding:11px 13px; display:flex; flex-direction:column; justify-content:space-between;">
+                        <div>
+                          <div style="font-size:9px; font-weight:900; color:#16523C;">大字好讀版</div>
+                          <div style="font-size:19px; font-weight:900; color:#111827; line-height:1.22; margin-top:4px;">回收好賣<br/>分類小卡</div>
+                          <div style="font-size:9.5px; font-weight:700; color:#374151; line-height:1.48; margin-top:6px;">
+                            整理方式、政府加碼價、<br/>免上網免費電話一次看懂。
+                          </div>
+                        </div>
+                        <div style="border-top:1.5px solid #16523C; padding-top:6px; display:flex; justify-content:space-between; align-items:baseline;">
+                          <span style="font-size:8.5px; font-weight:800; color:#1E292B;">免費專線</span>
+                          <span class="num-font" style="font-size:12.5px; font-weight:900; color:#16523C;">0800-085717</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1.2fr 1fr 1fr 1.05fr; gap:5px; font-size:8.5px; font-weight:800; text-align:center;">
+                      <div style="background:#16523C; color:#FFFFFF; border-radius:5px; padding:6px 3px;">✓ 我做好小卡了！</div>
+                      <div style="background:#1D6B4E; color:#FFFFFF; border-radius:5px; padding:6px 3px;">存成 PNG 圖</div>
+                      <div style="background:#FFFFFF; border:1px solid #1D6B4E; color:#16523C; border-radius:5px; padding:6px 3px;">分享到 LINE</div>
+                      <div style="background:#FFFFFF; border:1px solid #CFC7B4; color:#1E292B; border-radius:5px; padding:6px 3px;">存 PDF 請大人印</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 右：精簡教學說明 -->
+                <div style="display:flex; flex-direction:column; justify-content:center; gap:14px;">
+                  <div>
+                    <div style="font-size:14.5px; font-weight:900; color:#16523C;">學生在網頁上做什麼</div>
+                    <p style="margin:4px 0 0; font-size:14px; font-weight:500; color:#1E292B; line-height:1.55;">
+                      從 6 句分類提醒中自己挑 1 至 3 句放進封底、寫一句感謝的話，預覽正反面並按確認完成通關，獲得「巷弄裡的分類高手」稱號。
+                    </p>
+                  </div>
+                  <div style="border-top:1px solid #ECE6D8; padding-top:12px;">
+                    <div style="font-size:14.5px; font-weight:900; color:#16523C;">這一關想帶孩子看到的事</div>
+                    <p style="margin:4px 0 0; font-size:14px; font-weight:500; color:#4A5A5E; line-height:1.55;">
+                      把課堂所學變成實用的社區小禮物：可存成圖片、傳 LINE 或請大人印成紙本，讓長輩拿到就能看政府加碼價和免費電話。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- =================================================
+               底部三欄（等寬 1:1:1、統一高 176 px，外框大小完全一致）
+               ================================================= -->
+          <div style="height:176px; margin-top:14px; display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; flex-shrink:0;">
+
+            <!-- 欄 1｜對應 108 課綱（僅留領域與學習代碼） -->
+            <section class="info-card">
+              <h2 style="margin:0; font-size:18px; font-weight:900; color:#16523C; line-height:1.25; flex-shrink:0;">對應 108 課綱</h2>
+
+              <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:9px; min-height:0;">
+                <div style="display:grid; grid-template-columns:72px 1fr; gap:10px; align-items:center;">
+                  <span style="font-size:14px; font-weight:900; color:#16523C;">社會領域</span>
+                  <strong class="num-font" style="font-size:13.5px; color:#1E292B;">3c-Ⅲ-1、3d-Ⅲ-1、Aa-Ⅲ-1～4</strong>
+                </div>
+
+                <div style="border-top:1px solid #ECE6D8; padding-top:9px; display:grid; grid-template-columns:72px 1fr; gap:10px; align-items:center;">
+                  <span style="font-size:14px; font-weight:900; color:#16523C;">自然科學</span>
+                  <strong class="num-font" style="font-size:13.5px; color:#1E292B;">INg-Ⅲ-3、INg-Ⅲ-4</strong>
+                </div>
+
+                <div style="border-top:1px solid #ECE6D8; padding-top:9px; display:grid; grid-template-columns:72px 1fr; gap:10px; align-items:center;">
+                  <span style="font-size:14px; font-weight:900; color:#16523C;">環境人權</span>
+                  <strong class="num-font" style="font-size:13.5px; color:#1E292B;">環E14、人E4、人E5、人E7</strong>
+                </div>
+              </div>
+            </section>
+
+            <!-- 欄 2｜為什麼適合小五、小六 -->
+            <section class="info-card">
+              <h2 style="margin:0; font-size:18px; font-weight:900; color:#16523C; line-height:1.25; flex-shrink:0;">為什麼適合小五、小六</h2>
+
+              <ul style="margin:0; padding:0; list-style:none; flex:1; display:flex; flex-direction:column; justify-content:center; gap:9px; font-size:14px; font-weight:600; color:#1E292B; line-height:1.45; min-height:0;">
+                <li style="display:flex; gap:10px; align-items:flex-start;">
+                  <span style="color:#1D6B4E; font-weight:900;">•</span>
+                  <span>用「100 大袋」圖示講比例，數字概念更具體。</span>
+                </li>
+                <li style="border-top:1px solid #ECE6D8; padding-top:9px; display:flex; gap:10px; align-items:flex-start;">
+                  <span style="color:#1D6B4E; font-weight:900;">•</span>
+                  <span>大按鈕方便平板點擊，小卡提醒由學生自己挑選。</span>
+                </li>
+                <li style="border-top:1px solid #ECE6D8; padding-top:9px; display:flex; gap:10px; align-items:flex-start;">
+                  <span style="color:#1D6B4E; font-weight:900;">•</span>
+                  <span>版面降噪，老師備課說明置於頁尾。</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- 欄 3｜免登入與隱私保護 -->
+            <section class="info-card">
+              <h2 style="margin:0; font-size:18px; font-weight:900; color:#16523C; line-height:1.25; flex-shrink:0;">免登入與隱私保護</h2>
+
+              <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:9px; min-height:0;">
+                <div style="background:#EEF6F1; border-left:4px solid #1D6B4E; border-radius:4px; padding:8px 12px; font-size:14px; font-weight:800; color:#16523C; line-height:1.42;">
+                  打開瀏覽器就能上課，不用安裝或註冊帳號。
+                </div>
+
+                <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px; font-size:14px; font-weight:600; color:#1E292B; line-height:1.42;">
+                  <li style="display:flex; gap:8px; align-items:flex-start;">
+                    <span style="color:#1D6B4E; font-weight:900;">•</span>
+                    <span>不蒐集學生個資，也不錄製人臉影像。</span>
+                  </li>
+                  <li style="border-top:1px solid #ECE6D8; padding-top:7px; display:flex; gap:8px; align-items:flex-start;">
+                    <span style="color:#1D6B4E; font-weight:900;">•</span>
+                    <span>尊重社區夥伴隱私，不記錄個人姓名或住址。</span>
+                  </li>
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          <!-- =================================================
+               頁腳（與看板 01 完全一致：僅留資料來源，無頁碼）
+               ================================================= -->
+          <footer style="border-top:1px solid #DED6C4; padding-top:10px; margin-top:12px; display:flex; align-items:center; font-size:12.5px; font-weight:500; color:#4A5A5E; flex-shrink:0;">
+            <div>
+              <strong style="color:#1E292B;">資料來源：</strong>教育部 108 課綱（國小第三學習階段）、環境部 112 年資源回收統計、《2024 臺灣拾荒者調查報告》；詳細教學說明收錄於網頁頁尾。
+            </div>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       實機截圖一鍵替換、自適應預覽縮放與 300 dpi JPG / PDF 匯出腳本
+       ========================================================= -->
+  <script>
+    let fitMode = true;
+    let safeGuideVisible = false;
+    let toastTimer = null;
+    const uploadedSlots = new Set();
+
+    // 1. 觸發對應關卡之實機截圖上傳
+    function triggerUpload(slotIndex) {
+      const input = document.getElementById(`file-shot-${slotIndex}`);
+      if (input) input.click();
+    }
+
+    // 2. 透過 FileReader 讀取本地截圖為 Data URL，無 CORS 問題且可完整匯出 JPG
+    function handleShotUpload(slotIndex, inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('請選擇 PNG、JPG 或 WebP 格式的圖片檔案。', 3500);
+        inputEl.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const img = document.getElementById(`shot-img-${slotIndex}`);
+          const fallback = document.getElementById(`shot-fallback-${slotIndex}`);
+          const btn = document.getElementById(`btn-up-${slotIndex}`);
+          const resetBtn = document.getElementById('btn-reset-shots');
+
+          if (img) {
+            img.src = e.target.result;
+            img.classList.add('loaded');
+          }
+          if (fallback) {
+            fallback.style.visibility = 'hidden';
+          }
+          if (btn) {
+            btn.textContent = `✓ 關卡 ${slotIndex} 已換圖`;
+            btn.className = 'px-2.5 py-1.5 rounded-lg bg-[#1D6B4E] hover:bg-[#16523C] border border-[#45A17D] text-xs font-bold text-white transition';
+          }
+          uploadedSlots.add(slotIndex);
+          if (resetBtn) resetBtn.classList.remove('hidden');
+
+          showToast(`已替換「關卡 ${slotIndex}」實機截圖！可隨時再點按鈕更換。`, 2800);
+        } catch (err) {
+          console.error('Screenshot load error:', err);
+          showToast('圖片載入失敗，請換一張截圖重試。', 3500);
+        } finally {
+          inputEl.value = '';
+        }
+      };
+      reader.onerror = () => {
+        showToast('讀取檔案時發生錯誤，請重新選擇圖片。', 3500);
+        inputEl.value = '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 3. 一鍵還原所有關卡為內建乾淨備用示意圖
+    function resetAllScreenshots() {
+      [1, 2, 3, 4].forEach((idx) => {
+        const img = document.getElementById(`shot-img-${idx}`);
+        const fallback = document.getElementById(`shot-fallback-${idx}`);
+        const btn = document.getElementById(`btn-up-${idx}`);
+        if (img) {
+          img.removeAttribute('src');
+          img.classList.remove('loaded');
+        }
+        if (fallback) {
+          fallback.style.visibility = 'visible';
+        }
+        if (btn) {
+          btn.textContent = `換圖：關卡 ${idx}`;
+          btn.className = 'px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition';
+        }
+      });
+      uploadedSlots.clear();
+      const resetBtn = document.getElementById('btn-reset-shots');
+      if (resetBtn) resetBtn.classList.add('hidden');
+      showToast('已還原四個關卡的備用畫面。', 2600);
+    }
+
+    // 4. 依視窗寬度等比例縮放畫布，確保不變形、不裁切
+    function applyViewportScale() {
+      const frame = document.getElementById('stage-frame');
+      const scaler = document.getElementById('stage-scaler');
+      if (!frame || !scaler) return;
+
+      const baseW = 1754;
+      const baseH = 1240;
+
+      if (fitMode) {
+        const availW = Math.max(300, window.innerWidth - 40);
+        const scale = Math.min(1, availW / baseW);
+        scaler.style.transform = `scale(${scale})`;
+        frame.style.width = `${Math.round(baseW * scale)}px`;
+        frame.style.height = `${Math.round(baseH * scale)}px`;
+      } else {
+        scaler.style.transform = 'scale(1)';
+        frame.style.width = `${baseW}px`;
+        frame.style.height = `${baseH}px`;
+      }
+    }
+
+    function toggleZoomMode() {
+      fitMode = !fitMode;
+      const btn = document.getElementById('btn-zoom');
+      if (btn) btn.textContent = fitMode ? '切換 100% 檢視' : '自動符合螢幕寬度';
+      applyViewportScale();
+    }
+
+    function toggleSafeGuide() {
+      safeGuideVisible = !safeGuideVisible;
+      const guide = document.getElementById('safe-guide');
+      const btn = document.getElementById('btn-guide');
+      if (guide) guide.classList.toggle('visible', safeGuideVisible);
+      if (btn) btn.textContent = safeGuideVisible ? '隱藏安全邊距線' : '顯示安全邊距線';
+    }
+
+    function showToast(msg, duration = 3200) {
+      const el = document.getElementById('status-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), duration);
+    }
+
+    // 5. 匯出高解析 JPG（scale=4 時精確輸出 7016 × 4961 px 300 dpi 規格）
+    async function exportPosterJpg(scaleFactor) {
+      if (typeof html2canvas === 'undefined') {
+        showToast('圖片匯出元件尚未載入完成，請確認網路連線或改用「另存 PDF」。', 4000);
+        return;
+      }
+
+      const btn4x = document.getElementById('btn-export-4x');
+      const btn2x = document.getElementById('btn-export-2x');
+      const board = document.getElementById('poster-board');
+      const guide = document.getElementById('safe-guide');
+      const wasGuideVisible = safeGuideVisible;
+
+      try {
+        if (btn4x) btn4x.disabled = true;
+        if (btn2x) btn2x.disabled = true;
+        if (guide) guide.classList.remove('visible');
+
+        const dpiLabel = scaleFactor === 4 ? '300 dpi（7016 × 4961 px）' : '150 dpi（3508 × 2480 px）';
+        showToast(`正在算圖並匯出 ${dpiLabel} JPG，請稍候幾秒...`, 12000);
+
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const rendered = await html2canvas(board, {
+          scale: scaleFactor,
+          width: 1754,
+          height: 1240,
+          windowWidth: 1754,
+          windowHeight: 1240,
+          scrollX: 0,
+          scrollY: 0,
+          backgroundColor: '#FAF8F3',
+          useCORS: true,
+          logging: false,
+          onclone: (clonedDoc) => {
+            const cScaler = clonedDoc.getElementById('stage-scaler');
+            const cFrame = clonedDoc.getElementById('stage-frame');
+            const cView = clonedDoc.getElementById('stage-viewport');
+            if (cView) {
+              cView.style.padding = '0';
+              cView.style.display = 'block';
+            }
+            if (cFrame) {
+              cFrame.style.width = '1754px';
+              cFrame.style.height = '1240px';
+              cFrame.style.boxShadow = 'none';
+              cFrame.style.borderRadius = '0';
+            }
+            if (cScaler) cScaler.style.transform = 'none';
+          }
+        });
+
+        // 精準對齊初審 300 dpi 規格（7016 × 4961 px）
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = scaleFactor === 4 ? 7016 : 3508;
+        outCanvas.height = scaleFactor === 4 ? 4961 : 2480;
+        const ctx = outCanvas.getContext('2d');
+        ctx.fillStyle = '#FAF8F3';
+        ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+        ctx.drawImage(rendered, 0, 0, outCanvas.width, outCanvas.height);
+
+        const fileName = scaleFactor === 4
+          ? '02_巷弄裡的綠色職人拾起未來_四關互動教案_300dpi.jpg'
+          : '02_巷弄裡的綠色職人拾起未來_四關互動教案_預覽150dpi.jpg';
+
+        outCanvas.toBlob((blob) => {
+          if (!blob) {
+            showToast('300 dpi 畫布超過目前裝置記憶體上限，建議改按「150 dpi 預覽」或在電腦版 Chrome 匯出。', 5000);
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+          showToast(`已完成匯出：${fileName}`, 3600);
+        }, 'image/jpeg', 0.95);
+      } catch (err) {
+        console.error('Export error:', err);
+        showToast('匯出過程發生錯誤，建議改用「150 dpi」或下載 HTML 後於獨立分頁開啟匯出。', 4500);
+      } finally {
+        if (btn4x) btn4x.disabled = false;
+        if (btn2x) btn2x.disabled = false;
+        if (guide && wasGuideVisible) guide.classList.add('visible');
+      }
+    }
+
+    function printPosterPdf() {
+      const guide = document.getElementById('safe-guide');
+      const wasGuideVisible = safeGuideVisible;
+      if (guide) guide.classList.remove('visible');
+      try {
+        window.print();
+      } catch (err) {
+        showToast('預覽環境若限制列印視窗，請將此 HTML 存檔後用 Chrome 獨立開啟再另存 PDF。', 4500);
+      } finally {
+        if (guide && wasGuideVisible) guide.classList.add('visible');
+      }
+    }
+
+    window.addEventListener('load', () => {
+      try {
+        applyViewportScale();
+      } catch (err) {
+        console.error('Init error:', err);
+      }
+    });
+
+    window.addEventListener('resize', applyViewportScale);
+  </script>
+</body>
+</html>
